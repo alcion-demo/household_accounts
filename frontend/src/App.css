@@ -318,3 +318,151 @@
     padding: 16px 12px;
   }
 }
+
+.calendar-day.holiday .day-number {
+  color: #d32f2f;
+}
+
+.holiday-name {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  color: #d32f2f;
+  font-size: 0.65rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* テーマ切り替えボタン */
+.app-shell {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #27272a;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 10;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ダークモード */
+.app-shell.dark {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.dark .page-eyebrow,
+.dark .page-heading > p:last-child {
+  color: #9ca3af;
+}
+
+.dark .calendar-card {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: none;
+}
+
+.dark .calendar-header,
+.dark .selected-date-panel {
+  border-color: #374151;
+}
+
+.dark .calendar-navigation h1 {
+  color: #f3f4f6;
+}
+
+.dark .calendar-navigation button,
+.dark .week-start-button {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-color: #4b5563;
+}
+
+.dark .calendar-navigation button:hover,
+.dark .week-start-button:hover {
+  background: #374151;
+}
+
+.dark .week-start-button span,
+.dark .weekday {
+  color: #9ca3af;
+}
+
+.dark .weekday.sunday,
+.dark .calendar-day.sunday,
+.dark .calendar-day.holiday .day-number,
+.dark .holiday-name {
+  color: #f87171;
+}
+
+.dark .weekday.saturday,
+.dark .calendar-day.saturday {
+  color: #60a5fa;
+}
+
+.dark .calendar-day {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+.dark .calendar-day:hover {
+  background: #374151;
+}
+
+.dark .calendar-day.outside-month {
+  background: #18212f;
+  color: #6b7280;
+}
+
+.dark .calendar-day.outside-month.sunday,
+.dark .calendar-day.outside-month.saturday {
+  color: #6b7280;
+}
+
+.dark .calendar-day.today {
+  background: #713f12;
+  color: #fef3c7;
+}
+
+.dark .calendar-day.today .day-number {
+  background: #0f766e;
+  color: #fff;
+}
+
+.dark .calendar-day.selected {
+  background: #134e4a;
+  border-color: #2dd4bf;
+  box-shadow: inset 0 0 0 1px #2dd4bf;
+}
+
+.dark .selected-date-panel {
+  background: #18212f;
+}
+
+.dark .selected-date-panel span,
+.dark .selected-date-panel p {
+  color: #9ca3af;
+}
+
+.dark .selected-date-panel strong {
+  color: #f3f4f6;
+}
+
+.dark .theme-toggle {
+  background: #1f2937;
+  color: #f3f4f6;
+  border-color: #4b5563;
+}

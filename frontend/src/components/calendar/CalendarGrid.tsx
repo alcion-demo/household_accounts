@@ -43,13 +43,21 @@ export default function CalendarGrid({
             day.isToday ? 'today' : '',
             day.isSunday ? 'sunday' : '',
             day.isSaturday ? 'saturday' : '',
+            day.holidayName ? 'holiday' : '',
             selectedDate === day.dateKey ? 'selected' : '',
           ].join(' ')}
           onClick={() => onSelectDate(day.dateKey)}
           aria-pressed={selectedDate === day.dateKey}
-          aria-label={day.dateKey}
+          aria-label={
+            day.holidayName
+              ? `${day.dateKey} ${day.holidayName}`
+              : day.dateKey
+          }
         >
           <span className="day-number">{day.date.getDate()}</span>
+          {day.holidayName && (
+            <span className="holiday-name">{day.holidayName}</span>
+          )}
         </button>
       ))}
     </div>
