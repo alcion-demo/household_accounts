@@ -7,4 +7,5 @@ export type CalendarDay = {
   isToday: boolean
   isSunday: boolean
   isSaturday: boolean
+  holidayName: string | null
 }

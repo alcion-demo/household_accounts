@@ -1,6 +1,9 @@
+import Holidays from 'date-holidays'
 import type { CalendarDay, WeekStart } from '../types/calendar'
 
-//カレンダーの日付計算
+const holidays = new Holidays('JP')
+
+// カレンダーの日付計算
 
 export function formatDateKey(date: Date): string {
   const year = date.getFullYear()
@@ -27,6 +30,7 @@ export function createCalendarDays(
   return Array.from({ length: totalDays }, (_, index) => {
     const date = new Date(year, month, index - offset + 1)
     const dayOfWeek = date.getDay()
+    const holiday = holidays.isHoliday(date)
 
     return {
       date,
@@ -35,6 +39,9 @@ export function createCalendarDays(
       isToday: formatDateKey(date) === todayKey,
       isSunday: dayOfWeek === 0,
       isSaturday: dayOfWeek === 6,
+      holidayName: holiday
+        ? (Array.isArray(holiday) ? holiday[0]?.name : undefined) ?? null
+        : null,
     }
   })
 }
