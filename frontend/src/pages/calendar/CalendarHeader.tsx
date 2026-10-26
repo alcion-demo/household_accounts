@@ -1,4 +1,4 @@
-import type { WeekStart } from '../../types/calendar'
+import type { WeekStart } from './types/calendar'
 
 type Props = {
   currentMonth: Date

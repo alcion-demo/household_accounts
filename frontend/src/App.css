@@ -1,468 +1,1271 @@
 #root {
-  min-height: 100vh;
+    min-height: 100vh;
 }
 
 .calendar-page {
-  width: min(1100px, 100%);
-  margin: 0 auto;
-  padding: 40px 24px 64px;
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 40px 24px 64px;
 }
 
 .page-heading {
-  margin-bottom: 28px;
+    margin-bottom: 28px;
 }
 
 .page-eyebrow {
-  margin: 0 0 8px;
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
 
 .page-heading h2 {
-  margin: 0 0 10px;
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
 }
 
-.page-heading > p:last-child {
-  margin: 0;
-  color: #64748b;
-  font-size: 14px;
+.page-heading>p:last-child {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
 }
 
 .calendar-card {
-  overflow: hidden;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgb(15 23 42 / 4%);
 }
 
 .calendar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 24px;
-  border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .calendar-navigation {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .calendar-navigation h1 {
-  min-width: 150px;
-  margin: 0;
-  color: #1e293b;
-  font-size: 22px;
-  font-weight: 700;
-  text-align: center;
+    min-width: 150px;
+    margin: 0;
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
 }
 
 .calendar-navigation button,
 .week-start-button {
-  min-height: 38px;
-  border: 1px solid #e2e8f0;
-  border-radius: 9px;
-  background: #fff;
-  color: #334155;
-  cursor: pointer;
+    min-height: 38px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
 }
 
 .calendar-navigation button {
-  width: 38px;
-  font-size: 25px;
-  line-height: 1;
+    width: 38px;
+    font-size: 25px;
+    line-height: 1;
 }
 
 .calendar-navigation button:hover,
 .week-start-button:hover {
-  background: #f1f5f9;
+    background: #f1f5f9;
 }
 
 .week-start-button {
-  padding: 0 12px;
-  font-size: 13px;
-  font-weight: 600;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .week-start-button span {
-  color: #64748b;
+    color: #64748b;
 }
 
 .calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px;
 }
 
 .weekday {
-  padding: 10px 4px;
-  background: transparent;
-  border: none;
-  color: #64748b;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
+    padding: 10px 4px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
 }
 
 .calendar-day {
-  display: flex;
-  min-width: 0;
-  min-height: 100px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 10px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: #fff;
-  color: #334155;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease, border-color 0.15s ease;
+    display: flex;
+    min-width: 0;
+    min-height: 100px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .calendar-day:hover {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+    background: rgba(34, 211, 238, 0.12);
+    border-color: #22d3ee;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.8), 0 0 0 1px rgba(34, 211, 238, 0.12);
 }
 
 .calendar-day.outside-month {
-  background: #fafafa;
-  color: #cbd5e1;
+    background: #fafafa;
+    color: #cbd5e1;
 }
 
 .calendar-day.today {
-  background: #fef3c7;
+    background: #fef3c7;
 }
 
 .calendar-day.today .day-number {
-  background: transparent;
-  font-weight: 700;
+    background: transparent;
+    font-weight: 700;
 }
 
 .calendar-day.selected {
-  border-color: #0f766e;
-  box-shadow: inset 0 0 0 1px #0f766e;
+    border-color: #0f766e;
+    box-shadow: inset 0 0 0 1px #0f766e;
 }
 
 .calendar-day .day-number {
-  display: inline-flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .calendar-day.sunday,
 .weekday.sunday {
-  color: #dc2626;
+    color: #dc2626;
 }
 
 .calendar-day.saturday,
 .weekday.saturday {
-  color: #2563eb;
+    color: #2563eb;
 }
 
 .calendar-day {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: 100px;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 12px;
-  border: 0;
-  border-right: 1px solid #edf0f4;
-  border-bottom: 1px solid #edf0f4;
-  background: #fff;
-  color: #334155;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 100px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 12px;
+    border: 0;
+    border-right: 1px solid #edf0f4;
+    border-bottom: 1px solid #edf0f4;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
 }
 
 .calendar-day:nth-child(7n) {
-  border-right: 0;
+    border-right: 0;
 }
 
 .calendar-day:hover {
-  background: #f8fafc;
+    background: rgba(34, 211, 238, 0.12);
+    border-color: #22d3ee;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.8), 0 0 0 1px rgba(34, 211, 238, 0.12);
 }
 
 .calendar-day.outside-month {
-  background: #fafafa;
-  color: #cbd5e1;
+    background: #fafafa;
+    color: #cbd5e1;
 }
 
 .calendar-day.outside-month.sunday,
 .calendar-day.outside-month.saturday {
-  color: #cbd5e1;
+    color: #cbd5e1;
 }
 
 .day-number {
-  display: inline-flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 14px;
-  font-weight: 500;
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 .calendar-day.today {
-  background: #fef3c7;
+    background: #fef3c7;
 }
 
 .calendar-day.today .day-number {
-  background: #0f766e;
-  color: #fff;
-  font-weight: 700;
-  border-radius: 50%;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 50%;
 }
 
 .calendar-day.selected {
-  background: #f0fdfa;
-  box-shadow: inset 0 0 0 2px #0f766e;
+    background: #f0fdfa;
+    box-shadow: inset 0 0 0 2px #0f766e;
 }
 
 .calendar-day.selected .day-number {
-  font-weight: 700;
+    font-weight: 700;
 }
 
 .selected-date-panel {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: start;
-  align-items: center;
-  gap: 6px 14px;
-  padding: 18px 24px;
-  border-top: 1px solid #e2e8f0;
-  background: #f8fafc;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 18px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
 }
 
 .selected-date-panel span {
-  color: #64748b;
-  font-size: 13px;
+    color: #64748b;
+    font-size: 13px;
 }
 
 .selected-date-panel strong {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 .selected-date-panel p {
-  grid-column: 1 / -1;
-  margin: 4px 0 0;
-  color: #64748b;
-  font-size: 13px;
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
 }
 
 @media (max-width: 640px) {
-  .calendar-page {
-    padding: 24px 12px 40px;
-  }
+    .calendar-page {
+        padding: 24px 12px 40px;
+    }
 
-  .calendar-header {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 16px 12px;
-  }
+    .calendar-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 12px;
+    }
 
-  .calendar-navigation {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
-  }
+    .calendar-navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
 
-  .calendar-navigation h1 {
-    min-width: 0;
-    font-size: 20px;
-  }
+    .calendar-navigation h1 {
+        min-width: 0;
+        font-size: 20px;
+    }
 
-  .calendar-grid {
-    gap: 3px;
-    padding: 8px;
-  }
+    .calendar-grid {
+        gap: 3px;
+        padding: 8px;
+    }
 
-  .calendar-day {
-    min-height: 68px;
-    padding: 5px 2px;
-    align-items: center;
-    border-radius: 8px;
-  }
+    .calendar-day {
+        min-height: 68px;
+        padding: 5px 2px;
+        align-items: center;
+        border-radius: 8px;
+    }
 
-  .calendar-day .day-number {
-    width: 28px;
-    height: 28px;
-    font-size: 13px;
-  }
+    .calendar-day .day-number {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+    }
 
-  .weekday {
-    padding: 10px 2px;
-    font-size: 12px;
-  }
+    .weekday {
+        padding: 10px 2px;
+        font-size: 12px;
+    }
 
-  .selected-date-panel {
-    padding: 16px 12px;
-  }
+    .selected-date-panel {
+        padding: 16px 12px;
+    }
 }
 
 .calendar-day.holiday .day-number {
-  color: #d32f2f;
+    color: #d32f2f;
 }
 
 .holiday-name {
-  display: block;
-  overflow: hidden;
-  max-width: 100%;
-  color: #d32f2f;
-  font-size: 0.65rem;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    color: #d32f2f;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* カレンダー：購入履歴ありの付箋 */
+.calendar-day .purchase-sticky {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    align-self: stretch;
+    padding: 4px 6px 4px 8px;
+    margin-top: 6px;
+    border: 1px solid #bfdbfe;
+    border-left: 1.5mm solid #2563eb;
+    border-radius: 4px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.dark .calendar-day .purchase-sticky {
+    border-color: #1e40af;
+    border-left-color: #60a5fa;
+    background: #172554;
+    color: #bfdbfe;
+}
+
+@media (max-width: 640px) {
+    .calendar-day .purchase-sticky {
+        margin-top: 3px;
+        padding: 3px 2px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+}
+
+/* レシート */
+.receipts-page {
+    width: min(1000px, calc(100% - 32px));
+    margin: 32px auto 64px;
+    color: #1e293b;
+}
+
+.receipts-heading {
+    margin-bottom: 24px;
+}
+
+.receipts-eyebrow {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.receipts-heading h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.receipts-heading>p:last-child {
+    margin: 0;
+    color: #64748b;
+}
+
+.receipts-card {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgb(15 23 42 / 5%);
+}
+
+.receipts-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.receipts-back-button,
+.receipts-add-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.receipts-back-button {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+}
+
+.receipts-add-button {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+.receipts-back-button:hover {
+    background: #f1f5f9;
+}
+
+.receipts-add-button:hover {
+    background: #1d4ed8;
+}
+
+.receipts-empty {
+    padding: 56px 16px 40px;
+    text-align: center;
+}
+
+.receipts-empty-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 42px;
+}
+
+.receipts-empty h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.receipts-empty p {
+    margin: 0 0 24px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.receipt-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.receipt-form h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.receipt-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.receipt-form input,
+.receipt-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+}
+
+.receipt-form textarea {
+    resize: vertical;
+}
+
+.receipt-form-notice {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dark .receipts-page {
+    color: #f1f5f9;
+}
+
+.dark .receipts-card {
+    border-color: #374151;
+    background: #111827;
+    box-shadow: none;
+}
+
+.dark .receipts-eyebrow,
+.dark .receipts-heading>p:last-child,
+.dark .receipts-empty p,
+.dark .receipt-form-notice {
+    color: #9ca3af;
+}
+
+.dark .receipts-back-button {
+    border-color: #4b5563;
+    background: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .receipts-back-button:hover {
+    background: #374151;
+}
+
+.dark .receipt-form {
+    border-color: #374151;
+    background: #1f2937;
+}
+
+.dark .receipt-form input,
+.dark .receipt-form textarea {
+    border-color: #4b5563;
+    background: #111827;
+    color: #f9fafb;
+}
+
+@media (max-width: 600px) {
+    .receipts-page {
+        width: calc(100% - 24px);
+        margin-top: 20px;
+    }
+
+    .receipts-card {
+        padding: 16px;
+    }
+
+    .receipts-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .receipts-toolbar button {
+        width: 100%;
+    }
+
+    .receipt-form {
+        padding: 16px;
+    }
+}
+
+
+/* レシート新規登録画面 */
+.receipt-purchase-date {
+    display: grid;
+    gap: 6px;
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.receipt-purchase-date span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.receipt-purchase-date strong {
+    font-size: 20px;
+}
+
+.receipt-purchase-date p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* 入力フォームのセクション */
+.receipt-basic-info,
+.receipt-items-editor {
+    display: grid;
+    gap: 18px;
+}
+
+.receipt-summary {
+    display: grid;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.receipt-basic-info h2,
+.receipt-section-heading h2,
+.receipt-summary h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.receipt-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.receipt-section-heading button {
+    padding: 9px 12px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+
+/* 購入明細テーブル */
+.receipt-items-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.receipt-items-table {
+    width: 100%;
+    min-width: 680px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.receipt-items-table th,
+.receipt-items-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: text-bottom;
+}
+
+.receipt-items-table th {
+    background: #f1f5f9;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.receipt-items-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.receipt-items-table th:nth-child(1) {
+    width: 48px;
+}
+
+.receipt-items-table th:nth-child(2) {
+    width: 30%;
+}
+
+.receipt-items-table th:nth-child(3) {
+    width: 80px;
+}
+
+.receipt-items-table th:nth-child(4) {
+    width: 110px;
+}
+
+.receipt-items-table th:nth-child(5) {
+    width: 100px;
+}
+
+.receipt-items-table th:nth-child(6) {
+    width: 64px;
+}
+
+.receipt-table-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.receipt-items-table .receipt-table-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 8px;
+}
+
+.receipt-field-error {
+    display: block;
+    min-height: 2.5em;
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.receipt-item-number {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.receipt-items-table .receipt-item-subtotal {
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+    padding-left: 20px;
+}
+
+.receipt-items-table td>button {
+    padding: 6px 8px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff;
+    color: #b91c1c;
+    cursor: pointer;
+}
+
+.receipt-items-table td>button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ダークモード */
+.dark .receipt-items-table-wrap {
+    border-color: #374151;
+}
+
+.dark .receipt-items-table {
+    background: #1f2937;
+}
+
+.dark .receipt-items-table th {
+    background: #111827;
+}
+
+.dark .receipt-items-table th,
+.dark .receipt-items-table td {
+    border-color: #374151;
+}
+
+.dark .receipt-items-table td>button {
+    border-color: #7f1d1d;
+    background: #1f2937;
+    color: #fca5a5;
+}
+
+/* レシート登録画面：ダークモードの色修正 */
+.dark .receipt-purchase-date {
+    border-color: #374151;
+    background: #1f2937;
+}
+
+.dark .receipt-purchase-date span,
+.dark .receipt-purchase-date p {
+    color: #9ca3af;
+}
+
+.dark .receipt-purchase-date strong {
+    color: #f3f4f6;
+}
+
+.dark .receipt-section-heading button {
+    border-color: #3b82f6;
+    background: #1f2937;
+    color: #93c5fd;
+}
+
+.dark .receipt-section-heading button:hover {
+    background: #374151;
 }
 
 
 /* テーマ切り替えボタン */
 .app-shell {
-  min-height: 100vh;
-  background: #f8fafc;
-  color: #27272a;
-  transition: background 0.2s ease, color 0.2s ease;
+    min-height: 100vh;
+    background: #f8fafc;
+    color: #27272a;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .theme-toggle {
-  position: fixed;
-  top: 12px;
-  right: 16px;
-  z-index: 10;
-  padding: 9px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: #334155;
-  cursor: pointer;
-  font-size: 13px;
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 10;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    font-size: 13px;
 }
 
 /* ダークモード */
 .app-shell.dark {
-  background: #111827;
-  color: #e5e7eb;
+    background: #111827;
+    color: #e5e7eb;
 }
 
 .dark .page-eyebrow,
-.dark .page-heading > p:last-child {
-  color: #9ca3af;
+.dark .page-heading>p:last-child {
+    color: #9ca3af;
 }
 
 .dark .calendar-card {
-  background: #1f2937;
-  border-color: #374151;
-  box-shadow: none;
+    background: #1f2937;
+    border-color: #374151;
+    box-shadow: none;
 }
 
 .dark .calendar-header,
 .dark .selected-date-panel {
-  border-color: #374151;
+    border-color: #374151;
 }
 
 .dark .calendar-navigation h1 {
-  color: #f3f4f6;
+    color: #f3f4f6;
 }
 
 .dark .calendar-navigation button,
 .dark .week-start-button {
-  background: #1f2937;
-  color: #e5e7eb;
-  border-color: #4b5563;
+    background: #1f2937;
+    color: #e5e7eb;
+    border-color: #4b5563;
 }
 
 .dark .calendar-navigation button:hover,
 .dark .week-start-button:hover {
-  background: #374151;
+    background: #374151;
 }
 
 .dark .week-start-button span,
 .dark .weekday {
-  color: #9ca3af;
+    color: #9ca3af;
 }
 
 .dark .weekday.sunday,
 .dark .calendar-day.sunday,
 .dark .calendar-day.holiday .day-number,
 .dark .holiday-name {
-  color: #f87171;
+    color: #f87171;
 }
 
 .dark .weekday.saturday,
 .dark .calendar-day.saturday {
-  color: #60a5fa;
+    color: #60a5fa;
 }
 
 .dark .calendar-day {
-  background: #1f2937;
-  color: #e5e7eb;
-  border-color: #374151;
+    background: #1f2937;
+    color: #e5e7eb;
+    border-color: #374151;
 }
 
 .dark .calendar-day:hover {
-  background: #374151;
+    background: rgba(14, 165, 233, 0.24);
+    border-color: #38bdf8;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.9), 0 0 0 1px rgba(14, 165, 233, 0.22);
 }
 
 .dark .calendar-day.outside-month {
-  background: #18212f;
-  color: #6b7280;
+    background: #18212f;
+    color: #6b7280;
 }
 
 .dark .calendar-day.outside-month.sunday,
 .dark .calendar-day.outside-month.saturday {
-  color: #6b7280;
+    color: #6b7280;
 }
 
 .dark .calendar-day.today {
-  background: #713f12;
-  color: #fef3c7;
+    background: #713f12;
+    color: #fef3c7;
 }
 
 .dark .calendar-day.today .day-number {
-  background: #0f766e;
-  color: #fff;
+    background: #0f766e;
+    color: #fff;
 }
 
 .dark .calendar-day.selected {
-  background: #134e4a;
-  border-color: #2dd4bf;
-  box-shadow: inset 0 0 0 1px #2dd4bf;
+    background: #134e4a;
+    border-color: #2dd4bf;
+    box-shadow: inset 0 0 0 1px #2dd4bf;
 }
 
 .dark .selected-date-panel {
-  background: #18212f;
+    background: #18212f;
 }
 
 .dark .selected-date-panel span,
 .dark .selected-date-panel p {
-  color: #9ca3af;
+    color: #9ca3af;
 }
 
 .dark .selected-date-panel strong {
-  color: #f3f4f6;
+    color: #f3f4f6;
 }
 
 .dark .theme-toggle {
-  background: #1f2937;
-  color: #f3f4f6;
-  border-color: #4b5563;
+    background: #1f2937;
+    color: #f3f4f6;
+    border-color: #4b5563;
+}
+
+/* テーマ切替・ログアウトボタン */
+.page-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 16px 24px 0;
+    box-sizing: border-box;
+}
+
+.page-toolbar .theme-toggle {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    margin: 0;
+}
+
+.page-toolbar .logout-button {
+    min-height: 38px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.dark .page-toolbar .logout-button {
+    background: #1f2937;
+    color: #f3f4f6;
+    border-color: #4b5563;
+}
+
+@media (max-width: 640px) {
+    .page-toolbar {
+        gap: 8px;
+        padding: 12px 12px 0;
+    }
+}
+
+/* 登録フォームの操作ボタン */
+.receipt-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0;
+}
+
+.receipt-form-actions button {
+    min-height: 42px;
+    padding: 10px 20px;
+}
+
+.receipt-form-actions .receipts-back-button {
+    min-width: 100px;
+}
+
+.receipt-form-actions .receipts-add-button {
+    min-width: 150px;
+}
+
+.receipt-form-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .receipt-form-actions {
+        gap: 8px;
+    }
+
+    .receipt-form-actions button {
+        min-width: 0;
+        padding: 10px 14px;
+    }
+}
+
+/* 金額確認のレイアウト */
+.receipt-summary dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+}
+
+.receipt-summary dl>div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 16px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.receipt-summary dl>div:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.receipt-summary dl>div:last-child {
+    padding-right: 0;
+}
+
+.receipt-summary dt {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.receipt-summary dd {
+    margin: 0;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.dark .receipt-summary {
+    border-color: #374151;
+    background: #111827;
+}
+
+.dark .receipt-summary dl>div {
+    border-color: #374151;
+}
+
+.dark .receipt-summary dt {
+    color: #9ca3af;
+}
+
+.dark .receipt-summary dd {
+    color: #f3f4f6;
+}
+
+@media (max-width: 480px) {
+    .receipt-summary {
+        padding: 14px 12px;
+    }
+
+    .receipt-summary dl {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-summary dl>div,
+    .receipt-summary dl>div:first-child,
+    .receipt-summary dl>div:last-child {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-left: 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .receipt-summary dl>div:last-child {
+        border-bottom: 0;
+    }
+
+    .receipt-summary dd {
+        text-align: right;
+        font-size: 15px;
+    }
+
+    .dark .receipt-summary dl>div {
+        border-bottom-color: #374151;
+    }
+}
+
+
+
+/* レシート一覧 */
+.receipts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.receipt-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.receipt-list-item-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    color: #1e293b;
+    text-align: left;
+}
+
+.receipt-list-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.receipt-list-item-details h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.receipt-list-item-details p {
+    margin: 4px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.receipt-edit-arrow {
+    flex-shrink: 0;
+    padding: 0 2px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.receipt-edit-arrow:hover {
+    color: #2563eb;
+}
+
+.receipt-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.receipt-delete-button:hover:not(:disabled) {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* 選択時（アクティブ時）やフォーカス時に背景が白くなるのを防ぐ */
+.receipt-delete-button:active,
+.receipt-delete-button:focus {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+.receipt-delete-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.receipt-delete-button:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* ダークモード */
+.dark .receipt-list-item-info {
+    border-color: #374151;
+    background: #1f2937;
+    color: #f3f4f6;
+}
+
+.dark .receipt-list-item-details p {
+    color: #9ca3af;
+}
+
+.dark .receipt-edit-arrow {
+    color: #9ca3af;
+}
+
+.dark .receipt-edit-arrow:hover {
+    color: #60a5fa;
+}
+
+.dark .receipt-delete-button {
+    background: transparent;
+    color: #9ca3af;
+}
+
+.dark .receipt-delete-button:hover:not(:disabled) {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.15); /* ダークモード時のホバー背景 */
+}
+
+.dark .receipt-delete-button:active,
+.dark .receipt-delete-button:focus {
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    .receipt-list-item {
+        gap: 6px;
+    }
+
+    .receipt-list-item-info {
+        gap: 8px;
+        padding: 12px 10px;
+    }
+
+    .receipt-edit-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .receipt-delete-button {
+        padding: 8px;
+        font-size: 12px;
+    }
 }
