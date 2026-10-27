@@ -76,7 +76,6 @@ export default function CalendarPage() {
   return (
     <main className="calendar-page">
       <div className="page-heading">
-        <p className="page-eyebrow">FOOD EXPENSE MANAGER</p>
         <h2>家計簿</h2>
         <p>日々の買い物を記録して、食費を管理しよう。</p>
       </div>

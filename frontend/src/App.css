@@ -1458,3 +1458,160 @@
         font-size: 11px;
     }
 }
+
+/* ステータスメッセージ */
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: status-message-appear 0.2s ease-out;
+}
+
+.status-message-success {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.app-shell.dark .status-message-success {
+  color: #bbf7d0;
+  background: #163524;
+  border-color: #286543;
+}
+
+.status-message svg {
+  flex-shrink: 0;
+}
+
+@keyframes status-message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* フォーム全体のエラーメッセージ */
+.receipt-form-error {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  color: #b91c1c;
+  background: #fef2f2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.app-shell.dark .receipt-form-error {
+  color: #fecaca;
+  background: #3b1d1d;
+  border-color: #7f3030;
+}
+
+/* 共通ヘッダー */
+.app-header {
+  width: min(100% - 32px, 1100px);
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header-title h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.app-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app-nav-link:hover {
+  background: #f3f4f6;
+}
+
+.app-nav-link.active {
+  border-color: #d1d5db;
+  background: #e5e7eb;
+  color: #111827;
+  font-weight: 600;
+}
+
+.dark .app-header {
+  border-bottom-color: #374151;
+}
+
+.dark .app-nav-link:hover {
+  background: #374151;
+}
+
+.dark .app-nav-link.active {
+  border-color: #4b5563;
+  background: #374151;
+  color: #f9fafb;
+}
+
+/* スマートフォンではヘッダーを縦に並べる */
+@media (max-width: 700px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .app-navigation {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .app-nav-link {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}
+
+.app-navigation .logout-button {
+  margin-left: 20px;
+  color: #b91c1c;
+}
+
+.dark .app-navigation .logout-button {
+  color: #fca5a5;
+}

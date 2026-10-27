@@ -20,7 +20,10 @@ export default function ReceiptCreatePage() {
     const success = await form.submit()
 
     if (success) {
-      navigate(`/receipts/${date}`, { replace: true })
+      navigate(`/receipts/${date}`, {
+        replace: true,
+        state: { successMessage: 'レシートを登録しました。' },
+      })
     }
 
     return success
@@ -40,7 +43,6 @@ export default function ReceiptCreatePage() {
   return (
     <main className="receipts-page">
       <header className="receipts-heading">
-        <p className="receipts-eyebrow">FOOD EXPENSE MANAGER</p>
         <h1>レシート登録</h1>
         <p>購入した商品と金額を入力してください。</p>
       </header>

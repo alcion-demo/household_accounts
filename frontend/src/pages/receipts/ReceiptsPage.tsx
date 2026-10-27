@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import axios from 'axios'
 import { api } from '../../lib/axios'
 import { Icon } from '@iconify/react';
@@ -25,12 +25,26 @@ type Receipt = {
 export default function ReceiptsPage() {
   const { date } = useParams<{ date: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [successMessage, setSuccessMessage] = useState(
+    () => (location.state as { successMessage?: string } | null)?.successMessage ?? '',
+  )
 
   const [receipts, setReceipts] = useState<Receipt[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [deletingId, setDeletingId] = useState<number | null>(null)
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily'>('all')
+
+
+  useEffect(() => {
+    const message = (location.state as { successMessage?: string } | null)
+      ?.successMessage
+
+    if (message) {
+      setSuccessMessage(message)
+    }
+  }, [location.key])
 
   useEffect(() => {
     let cancelled = false
@@ -91,6 +105,7 @@ export default function ReceiptsPage() {
 
     setDeletingId(receipt.id)
     setErrorMessage('')
+    setSuccessMessage('')
 
     try {
       await api.delete(`/api/receipts/${receipt.id}`)
@@ -98,6 +113,7 @@ export default function ReceiptsPage() {
       setReceipts((current) =>
         current.filter((item) => item.id !== receipt.id),
       )
+      setSuccessMessage('レシートを削除しました。')
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         setErrorMessage(
@@ -116,7 +132,6 @@ export default function ReceiptsPage() {
   return (
     <main className="receipts-page">
       <header className="receipts-heading">
-        <p className="receipts-eyebrow">FOOD EXPENSE MANAGER</p>
         <h1>レシート管理</h1>
         <p>{date} の買い物記録</p>
       </header>
@@ -132,7 +147,7 @@ export default function ReceiptsPage() {
           </button>
         </div>
 
-<div className="receipts-add-buttons">
+        <div className="receipts-add-buttons">
           {/* 2つのボタンを囲むグループ */}
           <div className="receipts-action-buttons-group">
             <button
@@ -175,6 +190,13 @@ export default function ReceiptsPage() {
             </select>
           </div>
         </div>
+
+        {successMessage && (
+          <p className="status-message status-message-success" role="status">
+            <Icon icon="lucide:check-circle-2" width={20} height={20} />
+            <span>{successMessage}</span>
+          </p>
+        )}
 
         {isLoading ? (
           <p>レシートを読み込み中...</p>

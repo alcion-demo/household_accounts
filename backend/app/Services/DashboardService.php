@@ -1,0 +1,165 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Receipt;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+
+class DashboardService
+{
+    /**
+     * Create a new class instance.
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    /**
+     * 月別の支出集計を取得
+     *
+     * @param integer $userId
+     * @param string $month
+     * @return array
+     */
+    public function getMonthlySummary(int $userId, string $month): array
+    {
+        $targetMonth = Carbon::createFromFormat('!Y-m', $month);
+        $startMonth = $targetMonth->copy()->subMonths(5);
+
+        $totals = $this->getCategoryTotals($userId, $targetMonth);
+
+        $monthlyTrends = $this->getMonthlyTrends(
+            $userId,
+            $startMonth,
+            $targetMonth,
+        );
+
+        $dailyTrends = $this->getDailyTrends($userId, $targetMonth);
+
+        $foodTotal = $totals['food'];
+        $dailyTotal = $totals['daily'];
+
+        return [
+            'month' => $targetMonth->format('Y-m'),
+            'food_total' => $foodTotal,
+            'daily_total' => $dailyTotal,
+            'total' => $foodTotal + $dailyTotal,
+            'monthly_trends' => $monthlyTrends,
+            'daily_trends' => $dailyTrends,
+        ];
+    }
+
+    /**
+     * 指定月のカテゴリ別合計を取得
+     *
+     * @param integer $userId
+     * @param Carbon $month
+     * @return array
+     */
+    private function getCategoryTotals(int $userId, Carbon $month): array
+    {
+        $totals = Receipt::query()
+            ->where('user_id', $userId)
+            ->whereBetween('purchase_date', [
+                $month->toDateString(),
+                $month->copy()->endOfMonth()->toDateString(),
+            ])
+            ->select('category', DB::raw('SUM(total_amount) as total'))
+            ->groupBy('category')
+            ->pluck('total', 'category');
+
+        return [
+            'food' => (int) ($totals['food'] ?? 0),
+            'daily' => (int) ($totals['daily'] ?? 0),
+        ];
+    }
+
+    /**
+     * 選択月を含む過去6か月の推移を取得
+     */
+    private function getMonthlyTrends(
+        int $userId,
+        Carbon $startMonth,
+        Carbon $targetMonth,
+    ): array {
+        $endMonth = $targetMonth->copy()->endOfMonth();
+
+        $monthlyTotals = Receipt::query()
+            ->where('user_id', $userId)
+            ->whereBetween('purchase_date', [
+                $startMonth->toDateString(),
+                $endMonth->toDateString(),
+            ])
+            ->selectRaw(
+                "DATE_FORMAT(purchase_date, '%Y-%m') as month,
+                category,
+                SUM(total_amount) as total"
+            )
+            ->groupBy('month', 'category')
+            ->get()
+            ->groupBy('month');
+
+        $trends = [];
+
+        for ($i = 0; $i < 6; $i++) {
+            $monthKey = $startMonth->copy()
+                ->addMonths($i)
+                ->format('Y-m');
+
+            $totals = $monthlyTotals
+                ->get($monthKey, collect())
+                ->pluck('total', 'category');
+
+            $trends[] = [
+                'month' => $monthKey,
+                'food_total' => (int) ($totals['food'] ?? 0),
+                'daily_total' => (int) ($totals['daily'] ?? 0),
+            ];
+        }
+
+        return $trends;
+    }
+
+    /**
+     * 選択月の日別支出推移を取得
+     *
+     * @param integer $userId
+     * @param Carbon $month
+     * @return array
+     */
+    private function getDailyTrends(int $userId, Carbon $month): array
+    {
+        $dailyTotals = Receipt::query()
+            ->where('user_id', $userId)
+            ->whereBetween('purchase_date', [
+                $month->copy()->startOfMonth()->toDateString(),
+                $month->copy()->endOfMonth()->toDateString(),
+            ])
+            ->selectRaw(
+                "DAY(purchase_date) as day,
+            category,
+            SUM(total_amount) as total"
+            )
+            ->groupBy('day', 'category')
+            ->get()
+            ->groupBy('day');
+
+        $trends = [];
+
+        for ($day = 1; $day <= $month->daysInMonth; $day++) {
+            $totals = $dailyTotals
+                ->get($day, collect())
+                ->pluck('total', 'category');
+
+            $trends[] = [
+                'day' => $day,
+                'food_total' => (int) ($totals['food'] ?? 0),
+                'daily_total' => (int) ($totals['daily'] ?? 0),
+            ];
+        }
+
+        return $trends;
+    }
+}

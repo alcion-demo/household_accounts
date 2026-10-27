@@ -102,6 +102,7 @@ npm list axios
 npm install react-router-dom
 npm list react-router-dom
 npm install @iconify/react
+npm install chart.js react-chartjs-2
 ```
 
 #### 9. 認証の設定
