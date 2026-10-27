@@ -415,6 +415,34 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
+    margin-bottom: 20px;
+}
+
+.receipts-add-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 24px;
+}
+
+/* ボタン2つを横並びにするグループ */
+.receipts-action-buttons-group {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 95%;
+}
+
+/* 2つのボタンの大きさを均等にする */
+.receipts-action-buttons-group .receipts-add-button {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    text-align: center;
+    padding: 10px 12px;
+    /* 文字が収まるようにパディングを調整 */
 }
 
 .receipts-back-button,
@@ -1239,7 +1267,8 @@
 
 .dark .receipt-delete-button:hover:not(:disabled) {
     color: #fca5a5;
-    background: rgba(239, 68, 68, 0.15); /* ダークモード時のホバー背景 */
+    background: rgba(239, 68, 68, 0.15);
+    /* ダークモード時のホバー背景 */
 }
 
 .dark .receipt-delete-button:active,
@@ -1267,5 +1296,165 @@
     .receipt-delete-button {
         padding: 8px;
         font-size: 12px;
+    }
+}
+
+/* レシート一覧：カテゴリ別アイコン */
+
+.receipt-list-item-info {
+    gap: 16px;
+}
+
+.receipt-category-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.receipt-category-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.receipt-category-food .receipt-category-icon {
+    background: #fff0d9;
+    color: #a65a00;
+}
+
+.receipt-category-daily .receipt-category-icon {
+    background: #ddf5e8;
+    color: #167447;
+}
+
+.receipt-category-label {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.receipt-category-food .receipt-category-label {
+    color: #a65a00;
+}
+
+.receipt-category-daily .receipt-category-label {
+    color: #167447;
+}
+
+.receipt-filter {
+    display: flex;
+    flex-direction: column;
+    /* ラベルを上に、セレクトボックスを下に配置 */
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+}
+
+.receipt-filter label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* ボタンの見た目（角丸や枠線）に合わせたセレクトボックス */
+.receipt-filter select {
+    box-sizing: border-box;
+    width: 95%;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px; /* ボタンと同じような角丸に設定 */
+    background-color: #fff;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.receipt-filter select:hover {
+    background: #f1f5f9;
+}
+
+.receipt-filter select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+@media (max-width: 480px) {
+    .receipt-filter {
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .receipt-filter select {
+        flex: 1;
+        min-width: 0;
+        max-width: 220px;
+    }
+}
+
+/* レシート絞り込み：ダークモード */
+.dark .receipt-filter label {
+    color: #d1d5db;
+}
+
+.dark .receipt-filter select {
+    background-color: #1f2937;
+    color: #f9fafb;
+    border-color: #4b5563;
+}
+
+.dark .receipt-filter select option {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+/* ダークモード */
+
+.dark .receipt-category-food .receipt-category-icon {
+    background: #422f1b;
+    color: #fdba74;
+}
+
+.dark .receipt-category-daily .receipt-category-icon {
+    background: #173b2b;
+    color: #86efac;
+}
+
+.dark .receipt-category-food .receipt-category-label {
+    color: #fdba74;
+}
+
+.dark .receipt-category-daily .receipt-category-label {
+    color: #86efac;
+}
+
+/* スマートフォン */
+
+@media (max-width: 480px) {
+    .receipt-list-item-info {
+        gap: 8px;
+    }
+
+    .receipt-category-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+    }
+
+    .receipt-category-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .receipt-category-label {
+        margin-left: 6px;
+        font-size: 11px;
     }
 }

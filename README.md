@@ -101,7 +101,7 @@ npm install axios
 npm list axios
 npm install react-router-dom
 npm list react-router-dom
-npm install @heroicons/react
+npm install @iconify/react
 ```
 
 #### 9. 認証の設定

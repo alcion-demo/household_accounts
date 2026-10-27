@@ -27,6 +27,11 @@ class UpdateReceiptRequest extends FormRequest
         return [
             'purchase_date' => ['required', 'date'],
             'store_name' => ['nullable', 'string', 'max:255'],
+            'category' => [
+                'sometimes',
+                'required',
+                Rule::in(['food', 'daily']),
+            ],
             'total_amount' => ['required', 'integer', 'min:0'],
             'note' => ['nullable', 'string'],
 
@@ -54,7 +59,7 @@ class UpdateReceiptRequest extends FormRequest
             'items.*.unit_price' => [
                 'required',
                 'integer',
-                'min:0',
+                'min:1',
             ],
         ];
     }
@@ -66,6 +71,8 @@ class UpdateReceiptRequest extends FormRequest
 
             'store_name.string' => '店舗名は文字列で入力してください。',
             'store_name.max' => '店舗名は255文字以内で入力してください。',
+
+            'category.in' => 'カテゴリの値が正しくありません。',
 
             'total_amount.required' => 'レシートの合計金額は必須です。',
             'total_amount.integer' => '合計金額は整数で入力してください。',

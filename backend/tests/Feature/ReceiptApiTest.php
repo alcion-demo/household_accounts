@@ -213,4 +213,69 @@ class ReceiptApiTest extends TestCase
             'note' => 'テスト',
         ]);
     }
+
+
+    public function test_receipt_cannot_be_created_with_zero_quantity(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->postJson('/api/receipts', [
+                'purchase_date' => '2026-10-25',
+                'store_name' => 'テストスーパー',
+                'total_amount' => 0,
+                'items' => [
+                    [
+                        'product_name' => 'テスト商品',
+                        'quantity' => 0,
+                        'unit_price' => 100,
+                    ],
+                ],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['items.0.quantity']);
+    }
+
+    public function test_receipt_cannot_be_created_with_zero_unit_price(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->postJson('/api/receipts', [
+                'purchase_date' => '2026-10-25',
+                'store_name' => 'テストスーパー',
+                'total_amount' => 0,
+                'items' => [
+                    [
+                        'product_name' => 'テスト商品',
+                        'quantity' => 1,
+                        'unit_price' => 0,
+                    ],
+                ],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['items.0.unit_price']);
+    }
+
+    public function test_receipt_cannot_be_updated_with_zero_unit_price(): void
+    {
+        $user = User::factory()->create();
+        $receipt = $this->createReceipt($user);
+
+        $this->actingAs($user)
+            ->putJson("/api/receipts/{$receipt->id}", [
+                'purchase_date' => '2026-10-26',
+                'store_name' => 'テストスーパー',
+                'total_amount' => 100,
+                'items' => [
+                    [
+                        'product_name' => 'テスト商品',
+                        'quantity' => 1,
+                        'unit_price' => 0,
+                    ],
+                ],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['items.0.unit_price']);
+    }
 }

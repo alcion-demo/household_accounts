@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import { api } from '../../../lib/axios'
-import type { ReceiptInput, ReceiptItemInput } from '../types/receipt'
+import type { ReceiptCategory, ReceiptInput, ReceiptItemInput } from '../types/receipt'
 
 export type ReceiptItemErrors = {
   product_name?: string
@@ -22,7 +22,7 @@ function createEmptyItem(): ReceiptItemInput {
   }
 }
 
-export function useReceiptForm(purchaseDate: string) {
+export function useReceiptForm(purchaseDate: string, category: ReceiptCategory,) {
   const [storeName, setStoreName] = useState('')
   const [totalAmount, setTotalAmount] = useState('')
   const [note, setNote] = useState('')
@@ -87,15 +87,16 @@ export function useReceiptForm(purchaseDate: string) {
     setItemErrors([])
     setFieldErrors({})
 
-const payload: ReceiptInput = {
-  purchase_date: purchaseDate,
-  store_name: storeName.trim(),
-  total_amount: totalAmount.trim() === ''
-    ? null
-    : Number(totalAmount),
-  note: note.trim(),
-  items,
-}
+    const payload: ReceiptInput = {
+      purchase_date: purchaseDate,
+      category,
+      store_name: storeName.trim(),
+      total_amount: totalAmount.trim() === ''
+        ? null
+        : Number(totalAmount),
+      note: note.trim(),
+      items,
+    }
 
     setIsSubmitting(true)
 
@@ -103,10 +104,10 @@ const payload: ReceiptInput = {
       await api.post('/api/receipts', payload)
       return true
     } catch (error: unknown) {
-        if (axios.isAxiosError(error)) {
-    console.log('ステータス:', error.response?.status)
-    console.log('Laravelのレスポンス:', error.response?.data)
-  }
+      if (axios.isAxiosError(error)) {
+        console.log('ステータス:', error.response?.status)
+        console.log('Laravelのレスポンス:', error.response?.data)
+      }
 
       if (axios.isAxiosError<LaravelValidationError>(error)) {
         const response = error.response

@@ -54,10 +54,10 @@ export function useReceiptEditForm(id: string) {
         setItems(
           data.items.length > 0
             ? data.items.map((item) => ({
-                product_name: item.product_name,
-                quantity: item.quantity,
-                unit_price: item.unit_price,
-              }))
+              product_name: item.product_name,
+              quantity: item.quantity,
+              unit_price: item.unit_price,
+            }))
             : [createEmptyItem()],
         )
       } catch (error: unknown) {
@@ -133,6 +133,7 @@ export function useReceiptEditForm(id: string) {
     const payload: ReceiptInput = {
       purchase_date: receipt.purchase_date.slice(0, 10),
       store_name: storeName.trim(),
+      category: receipt.category,
       total_amount: totalAmount.trim() === '' ? null : Number(totalAmount),
       note: note.trim(),
       items,

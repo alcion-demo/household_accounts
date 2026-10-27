@@ -1,3 +1,5 @@
+export type ReceiptCategory = 'food' | 'daily'
+
 export type ReceiptItemInput = {
   product_name: string
   quantity: number
@@ -7,6 +9,7 @@ export type ReceiptItemInput = {
 export type ReceiptInput = {
   purchase_date: string
   store_name: string
+  category: ReceiptCategory
   total_amount: number | null
   note: string
   items: ReceiptItemInput[]
@@ -19,8 +22,10 @@ export type ReceiptItem = ReceiptItemInput & {
 export type Receipt = {
   id: number
   purchase_date: string
+  category: ReceiptCategory
   store_name: string | null
   total_amount: number | null
   note: string | null
   items: ReceiptItem[]
 }
+
