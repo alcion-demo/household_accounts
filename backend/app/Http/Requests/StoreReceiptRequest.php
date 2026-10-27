@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreReceiptRequest extends FormRequest
 {
@@ -24,6 +25,11 @@ class StoreReceiptRequest extends FormRequest
     {
         return [
             'purchase_date' => ['required', 'date'],
+            'category' => [
+                'sometimes',
+                'required',
+                Rule::in(['food', 'daily']),
+            ],
             'store_name' => ['nullable', 'string', 'max:255'],
             'total_amount' => ['required', 'integer', 'min:0'],
             'note' => ['nullable', 'string'],
@@ -56,6 +62,8 @@ class StoreReceiptRequest extends FormRequest
             'total_amount.required' => 'レシートの合計金額は必須です。',
             'total_amount.integer' => '合計金額は整数で入力してください。',
             'total_amount.min' => '合計金額は0円以上で入力してください。',
+
+            'category.in' => 'カテゴリの値が正しくありません。',
 
             'note.string' => 'メモは文字列で入力してください。',
 

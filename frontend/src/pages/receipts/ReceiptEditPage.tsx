@@ -46,7 +46,10 @@ export default function ReceiptEditPage() {
     const success = await form.submit()
 
     if (success) {
-      navigate(`/receipts/${date}`, { replace: true })
+      navigate(`/receipts/${date}`, {
+        replace: true,
+        state: { successMessage: 'レシートを更新しました。' },
+      })
     }
 
     return success

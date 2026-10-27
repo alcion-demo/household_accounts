@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './auth/hooks/useAuth'
 import AuthPage from './auth/pages/AuthPage'
 import CalendarPage from './pages/calendar/CalendarPage'
+import DashboardPage from './pages/dashboard/DashboardPage'
 import ReceiptsPage from './pages/receipts/ReceiptsPage'
 import ReceiptCreatePage from './pages/receipts/ReceiptCreatePage'
 import ReceiptEditPage from './pages/receipts/ReceiptEditPage'
@@ -16,6 +17,7 @@ function App() {
   )
 
   const { user, status, login, register, refreshUser, logout } = useAuth()
+  const location = useLocation()
 
   useEffect(() => {
     localStorage.setItem(DARK_MODE_KEY, String(darkMode))
@@ -34,6 +36,52 @@ function App() {
       {status === 'authenticated' ? (
         user ? (
           <>
+            <header className="app-header">
+              <div className="app-header-title">
+                <h1>
+                  {location.pathname === '/calendar'
+                    ? '家計簿カレンダー'
+                    : location.pathname.startsWith('/receipts')
+                      ? 'レシート管理'
+                      : '家計簿ダッシュボード'}
+                </h1>
+              </div>
+
+              <nav className="app-navigation" aria-label="メインナビゲーション">
+                <Link
+                  to="/"
+                  className={
+                    location.pathname === '/'
+                      ? 'app-nav-link active'
+                      : 'app-nav-link'
+                  }
+                >
+                  ダッシュボード
+                </Link>
+
+                <Link
+                  to="/calendar"
+                  className={
+                    location.pathname === '/calendar'
+                      ? 'app-nav-link active'
+                      : 'app-nav-link'
+                  }
+                >
+                  カレンダー
+                </Link>
+
+                <button
+                  type="button"
+                  className="app-nav-link logout-button"
+                  onClick={() => {
+                    void logout()
+                  }}
+                >
+                  ログアウト
+                </button>
+              </nav>
+            </header>
+
             <div className="page-toolbar">
               <button
                 type="button"
@@ -43,22 +91,12 @@ function App() {
               >
                 {darkMode ? '☀️ ライトモード' : '🌙 ダークモード'}
               </button>
-
-              <button
-                type="button"
-                className="logout-button"
-                onClick={() => {
-                  void logout()
-                }}
-              >
-                ログアウト
-              </button>
             </div>
 
             <Routes>
-              <Route path="/" element={<CalendarPage />} />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/receipts/:date" element={<ReceiptsPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
               <Route
                 path="/receipts/:date/new"
                 element={<ReceiptCreatePage />}
@@ -67,7 +105,7 @@ function App() {
                 path="/receipts/:date/:id/edit"
                 element={<ReceiptEditPage />}
               />
-              <Route path="/receipts/:date" element={<ReceiptsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </>
         ) : (

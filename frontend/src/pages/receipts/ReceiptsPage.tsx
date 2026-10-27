@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import axios from 'axios'
 import { api } from '../../lib/axios'
-import { TrashIcon } from '@heroicons/react/24/outline'
+import { Icon } from '@iconify/react';
 import '../../App.css'
 
 type ReceiptItem = {
@@ -16,6 +16,7 @@ type Receipt = {
   id: number
   purchase_date: string
   store_name: string | null
+  category: 'food' | 'daily'
   total_amount: number
   note: string | null
   items: ReceiptItem[]
@@ -24,11 +25,26 @@ type Receipt = {
 export default function ReceiptsPage() {
   const { date } = useParams<{ date: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [successMessage, setSuccessMessage] = useState(
+    () => (location.state as { successMessage?: string } | null)?.successMessage ?? '',
+  )
 
   const [receipts, setReceipts] = useState<Receipt[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [deletingId, setDeletingId] = useState<number | null>(null)
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily'>('all')
+
+
+  useEffect(() => {
+    const message = (location.state as { successMessage?: string } | null)
+      ?.successMessage
+
+    if (message) {
+      setSuccessMessage(message)
+    }
+  }, [location.key])
 
   useEffect(() => {
     let cancelled = false
@@ -75,6 +91,10 @@ export default function ReceiptsPage() {
     (receipt) => receipt.purchase_date.slice(0, 10) === date,
   )
 
+  const filteredReceipts = dailyReceipts.filter((receipt) => {
+    if (categoryFilter === 'all') return true
+    return receipt.category === categoryFilter
+  })
 
   const handleDelete = async (receipt: Receipt) => {
     const confirmed = window.confirm(
@@ -85,6 +105,7 @@ export default function ReceiptsPage() {
 
     setDeletingId(receipt.id)
     setErrorMessage('')
+    setSuccessMessage('')
 
     try {
       await api.delete(`/api/receipts/${receipt.id}`)
@@ -92,6 +113,7 @@ export default function ReceiptsPage() {
       setReceipts((current) =>
         current.filter((item) => item.id !== receipt.id),
       )
+      setSuccessMessage('レシートを削除しました。')
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         setErrorMessage(
@@ -110,7 +132,6 @@ export default function ReceiptsPage() {
   return (
     <main className="receipts-page">
       <header className="receipts-heading">
-        <p className="receipts-eyebrow">FOOD EXPENSE MANAGER</p>
         <h1>レシート管理</h1>
         <p>{date} の買い物記録</p>
       </header>
@@ -124,21 +145,64 @@ export default function ReceiptsPage() {
           >
             ← カレンダーに戻る
           </button>
-
-          <button
-            type="button"
-            className="receipts-add-button"
-            onClick={() => navigate(`/receipts/${date}/new`)}
-          >
-            ＋ レシートを追加
-          </button>
         </div>
+
+        <div className="receipts-add-buttons">
+          {/* 2つのボタンを囲むグループ */}
+          <div className="receipts-action-buttons-group">
+            <button
+              type="button"
+              className="receipts-add-button"
+              onClick={() =>
+                navigate(`/receipts/${date}/new?category=food`)
+              }
+            >
+              ＋ 食費を登録
+            </button>
+
+            <button
+              type="button"
+              className="receipts-add-button"
+              onClick={() =>
+                navigate(`/receipts/${date}/new?category=daily`)
+              }
+            >
+              ＋ 日用品・雑費を登録
+            </button>
+          </div>
+
+          {/* フィルター部分は下に配置 */}
+          <div className="receipt-filter">
+            <label htmlFor="receipt-category-filter">
+              表示するレシート
+            </label>
+
+            <select
+              id="receipt-category-filter"
+              value={categoryFilter}
+              onChange={(event) =>
+                setCategoryFilter(event.target.value as 'all' | 'food' | 'daily')
+              }
+            >
+              <option value="all">すべて</option>
+              <option value="food">食費のみ</option>
+              <option value="daily">日用品・雑費のみ</option>
+            </select>
+          </div>
+        </div>
+
+        {successMessage && (
+          <p className="status-message status-message-success" role="status">
+            <Icon icon="lucide:check-circle-2" width={20} height={20} />
+            <span>{successMessage}</span>
+          </p>
+        )}
 
         {isLoading ? (
           <p>レシートを読み込み中...</p>
         ) : errorMessage ? (
           <p role="alert">{errorMessage}</p>
-        ) : dailyReceipts.length === 0 ? (
+        ) : filteredReceipts.length === 0 ? (
           <div className="receipts-empty">
             <span className="receipts-empty-icon">🧾</span>
             <h2>レシートはまだありません</h2>
@@ -148,13 +212,40 @@ export default function ReceiptsPage() {
 
           <div className="receipts-list">
 
-            {dailyReceipts.map((receipt, index) => (
+            {filteredReceipts.map((receipt, index) => (
 
-
-              <div className="receipt-list-item" key={receipt.id}>
+              <div
+                className={`receipt-list-item ${receipt.category === 'daily'
+                  ? 'receipt-category-daily'
+                  : 'receipt-category-food'
+                  }`}
+                key={receipt.id}
+              >
                 <div className="receipt-list-item-info">
+                  <div className="receipt-category-icon" aria-hidden="true">
+                    {receipt.category === 'daily' ? (
+                      <Icon
+                        icon="lucide-lab:bottle-spray"
+                        width={28}
+                        height={28}
+                      />
+                    ) : (
+                      <Icon
+                        icon="lucide-extended:sandwich-duotone"
+                        width={28}
+                        height={28}
+                      />
+                    )}
+                  </div>
+
                   <div className="receipt-list-item-details">
-                    <h2>レシート{index + 1}</h2>
+                    <h2>
+                      レシート{index + 1}
+                      <span className="receipt-category-label">
+                        {receipt.category === 'daily' ? '日用品・雑費' : '食費'}
+                      </span>
+                    </h2>
+
                     <p>{receipt.store_name || '店舗名未入力'}</p>
                     <p>
                       {receipt.items
@@ -180,6 +271,8 @@ export default function ReceiptsPage() {
                   </button>
                 </div>
 
+                {/* この下の削除ボタンは既存のまま残す */}
+
                 <button
                   type="button"
                   className="receipt-delete-button"
@@ -187,10 +280,12 @@ export default function ReceiptsPage() {
                   disabled={deletingId === receipt.id}
                   onClick={() => handleDelete(receipt)}
                 >
-<TrashIcon
-  style={{ width: 20, height: 20 }}
-  aria-hidden="true"
-/>
+                  <Icon
+                    icon="lucide:trash-2"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             ))}

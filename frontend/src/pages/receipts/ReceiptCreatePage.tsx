@@ -1,21 +1,28 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useReceiptForm } from './hooks/useReceiptForm'
 import ReceiptForm from './components/ReceiptForm'
+import { useSearchParams } from 'react-router-dom'
+import type { ReceiptCategory } from './types/receipt'
 import '../../App.css'
 
 export default function ReceiptCreatePage() {
   const { date } = useParams<{ date: string }>()
   const navigate = useNavigate()
 
-  const form = useReceiptForm(date ?? '')
+  const [searchParams] = useSearchParams()
+
+  const category: ReceiptCategory =
+    searchParams.get('category') === 'daily' ? 'daily' : 'food'
+
+  const form = useReceiptForm(date ?? '', category)
 
   async function handleSubmit() {
     const success = await form.submit()
 
     if (success) {
-      navigate('/', {
+      navigate(`/receipts/${date}`, {
         replace: true,
-        state: { registeredDate: date },
+        state: { successMessage: 'レシートを登録しました。' },
       })
     }
 
@@ -36,7 +43,6 @@ export default function ReceiptCreatePage() {
   return (
     <main className="receipts-page">
       <header className="receipts-heading">
-        <p className="receipts-eyebrow">FOOD EXPENSE MANAGER</p>
         <h1>レシート登録</h1>
         <p>購入した商品と金額を入力してください。</p>
       </header>

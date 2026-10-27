@@ -93,9 +93,7 @@ export default function ReceiptItemRow({
 
 
       <td className="receipt-item-subtotal">
-        {item.quantity > 0 && item.unit_price > 0
-          ? (item.quantity * item.unit_price).toLocaleString('ja-JP')
-          : ''}
+        {(item.quantity * item.unit_price).toLocaleString('ja-JP')}
       </td>
 
 

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
 
-#[Fillable(['user_id', 'purchase_date', 'store_name', 'total_amount', 'note'])]
+#[Fillable(['user_id', 'purchase_date', 'category', 'store_name', 'total_amount', 'note'])]
 class Receipt extends Model
 {
     protected function casts(): array
@@ -78,6 +78,7 @@ class Receipt extends Model
             $receipt = self::create([
                 'user_id' => $userId,
                 'purchase_date' => $data['purchase_date'],
+                'category' => $data['category'] ?? 'food',
                 'store_name' => $data['store_name'] ?? null,
                 'total_amount' => $data['total_amount'],
                 'note' => $data['note'] ?? null,
@@ -111,6 +112,7 @@ class Receipt extends Model
 
             $receipt->update([
                 'purchase_date' => $data['purchase_date'],
+                'category' => $data['category'] ?? $receipt->category,
                 'store_name' => $data['store_name'] ?? null,
                 'total_amount' => $data['total_amount'],
                 'note' => $data['note'] ?? null,
