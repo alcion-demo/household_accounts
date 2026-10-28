@@ -1,222 +1,243 @@
 /* ダッシュボード全体 */
 .dashboard-page {
-  width: min(100% - 32px, 1100px);
-  margin: 32px auto;
-  color: var(--dashboard-text, #1f2937);
+    width: min(100% - 32px, 1100px);
+    margin: 32px auto;
+    color: var(--dashboard-text, #1f2937);
 }
 
 /* ヘッダー */
 .dashboard-header {
-  margin-bottom: 24px;
+    margin-bottom: 24px;
 }
 
 .dashboard-title {
-  margin: 0;
-  font-size: 1.8rem;
-  font-weight: 700;
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
 }
 
 .dashboard-subtitle {
-  margin: 8px 0 0;
-  color: #6b7280;
+    margin: 8px 0 0;
+    color: #6b7280;
 }
 
 /* 月の切り替え */
 .dashboard-month-navigation {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding: 16px;
-  background: var(--dashboard-panel, #ffffff);
-  border: 1px solid var(--dashboard-border, #e5e7eb);
-  border-radius: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--dashboard-panel, #ffffff);
+    border: 1px solid var(--dashboard-border, #e5e7eb);
+    border-radius: 12px;
 }
 
 .dashboard-month-label {
-  margin: 0 auto;
-  font-size: 1.2rem;
-  text-align: center;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    text-align: center;
 }
 
 .dashboard-month-button,
 .dashboard-current-month-button {
-  padding: 8px 14px;
-  border: 1px solid var(--dashboard-border, #d1d5db);
-  border-radius: 8px;
-  background: var(--dashboard-panel, #ffffff);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+    padding: 8px 14px;
+    border: 1px solid var(--dashboard-border, #d1d5db);
+    border-radius: 8px;
+    background: var(--dashboard-panel, #ffffff);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
 .dashboard-month-button:hover,
 .dashboard-current-month-button:hover {
-  background: var(--dashboard-hover, #f3f4f6);
+    background: var(--dashboard-hover, #f3f4f6);
 }
 
 .dashboard-month-button:focus-visible,
 .dashboard-current-month-button:focus-visible,
 .dashboard-error button:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
 
 /* 集計カード */
 .dashboard-summary-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
 }
 
 .dashboard-summary-card {
-  min-width: 0;
-  padding: 22px;
-  background: var(--dashboard-panel, #ffffff);
-  border: 1px solid var(--dashboard-border, #e5e7eb);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+    min-width: 0;
+    padding: 22px;
+    background: var(--dashboard-panel, #ffffff);
+    border: 1px solid var(--dashboard-border, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
 }
 
 .dashboard-summary-label {
-  margin: 0 0 12px;
-  color: var(--dashboard-muted, #6b7280);
-  font-size: 0.95rem;
-  font-weight: 500;
+    margin: 0 0 12px;
+    color: var(--dashboard-muted, #6b7280);
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 .dashboard-summary-amount {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
-  font-weight: 700;
-  overflow-wrap: anywhere;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
 }
 
 .dashboard-food-card {
-  border-top: 4px solid #f97316;
+    border-top: 4px solid #f97316;
 }
 
 .dashboard-daily-card {
-  border-top: 4px solid #0ea5e9;
+    border-top: 4px solid #0ea5e9;
 }
 
 .dashboard-total-card {
-  border-top: 4px solid #8b5cf6;
+    border-top: 4px solid #8b5cf6;
 }
 
 /* グラフ */
 .dashboard-chart-section {
-  padding: 24px;
-  background: var(--dashboard-panel, #ffffff);
-  border: 1px solid var(--dashboard-border, #e5e7eb);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+    padding: 24px;
+    background: var(--dashboard-panel, #ffffff);
+    border: 1px solid var(--dashboard-border, #e5e7eb);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
 }
 
 .dashboard-section-title {
-  margin: 0 0 20px;
-  font-size: 1.2rem;
+    margin: 0 0 20px;
+    font-size: 1.2rem;
 }
 
 .dashboard-chart-container {
-  width: 100%;
-  height: 320px;
-  min-width: 0;
+    width: 100%;
+    height: 320px;
+    min-width: 0;
 }
 
 .dashboard-chart-empty {
-  display: grid;
-  height: 100%;
-  place-items: center;
-  color: var(--dashboard-muted, #6b7280);
+    display: grid;
+    height: 100%;
+    place-items: center;
+    color: var(--dashboard-muted, #6b7280);
 }
 
 /* 読み込み・エラー表示 */
 .dashboard-status {
-  padding: 24px;
-  text-align: center;
-  color: var(--dashboard-muted, #6b7280);
+    padding: 24px;
+    text-align: center;
+    color: var(--dashboard-muted, #6b7280);
 }
 
 .dashboard-error {
-  padding: 20px;
-  border: 1px solid #ef4444;
-  border-radius: 10px;
-  background: var(--dashboard-panel, #ffffff);
+    padding: 20px;
+    border: 1px solid #ef4444;
+    border-radius: 10px;
+    background: var(--dashboard-panel, #ffffff);
 }
 
 .dashboard-error p {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .dashboard-error button {
-  padding: 8px 14px;
-  border: 0;
-  border-radius: 8px;
-  background: #dc2626;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #dc2626;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
 }
 
 /* ダークモード */
 .dark .dashboard-page {
-  --dashboard-text: #f3f4f6;
-  --dashboard-muted: #9ca3af;
-  --dashboard-panel: #1f2937;
-  --dashboard-border: #374151;
-  --dashboard-hover: #374151;
+    --dashboard-text: #f3f4f6;
+    --dashboard-muted: #9ca3af;
+    --dashboard-panel: #1f2937;
+    --dashboard-border: #374151;
+    --dashboard-hover: #374151;
 
-  color: var(--dashboard-text);
+    color: var(--dashboard-text);
 }
 
 .dark .dashboard-subtitle {
-  color: var(--dashboard-muted);
+    color: var(--dashboard-muted);
 }
 
 /* スマートフォン */
 @media (max-width: 640px) {
-  .dashboard-page {
-    width: calc(100% - 24px);
-    margin: 20px auto;
-  }
+    .dashboard-page {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+    }
 
-  .dashboard-title {
-    font-size: 1.5rem;
-  }
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
 
-  .dashboard-month-navigation {
-    gap: 8px;
-    padding: 12px;
-  }
+    .dashboard-month-navigation {
+        gap: 8px;
+        padding: 12px;
+    }
 
-  .dashboard-month-label {
-    width: 100%;
-    order: -1;
-  }
+    .dashboard-month-label {
+        width: 100%;
+        order: -1;
+    }
 
-  .dashboard-month-button,
-  .dashboard-current-month-button {
-    flex: 1;
-    padding: 9px 8px;
-  }
+    .dashboard-month-button,
+    .dashboard-current-month-button {
+        flex: 1;
+        padding: 9px 8px;
+    }
 
-  .dashboard-summary-cards {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+    .dashboard-summary-cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
 
-  .dashboard-summary-card {
-    padding: 18px;
-  }
+    .dashboard-summary-card {
+        padding: 18px;
+    }
 
-  .dashboard-chart-section {
-    padding: 16px 10px;
-  }
+    .dashboard-chart-section {
+        padding: 16px 10px;
+    }
 
-  .dashboard-chart-container {
-    height: 280px;
-  }
+    .dashboard-chart-container {
+        height: 280px;
+    }
+}
+
+.excel-export-button {
+    padding: 10px 16px;
+    border: 1px solid #198754;
+    border-radius: 6px;
+    background-color: #198754;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+.excel-export-button:hover:not(:disabled) {
+    background-color: #146c43;
+}
+
+.excel-export-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }

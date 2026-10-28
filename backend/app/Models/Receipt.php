@@ -105,6 +105,7 @@ class Receipt extends Model
         int $receiptId,
         array $data
     ): self {
+        //データベースの一連の処理を「すべて成功」か「すべてなかったことにする（ロールバック）」
         return DB::transaction(function () use ($userId, $receiptId, $data) {
             $receipt = self::query()
                 ->where('user_id', $userId)
