@@ -19,21 +19,32 @@
 - 実装済み機能は、Todo リソースのCRUD APIと、それを呼び出す React フロントエンド。
 
 ## 学習・検証目的
-- CRUD + API通信の理解
 - バックエンドからフロントエンドへ
 - SPAでの認証についての理解
 - バックエンドを中心とした開発において、フロントエンドとの連携に必要な知識・実装の理解
 - React / TypeScriptからLaravel APIを利用する一連の流れの検証
+- LaravelによるREST APIの設計・実装
+- React + TypeScriptによるSPA開発
+- Cookieベースの認証とAPIアクセス制御
+- React Hooksを利用した状態管理とAPI連携
+- Laravelのサービスクラスによる処理の分離
+- PhpSpreadsheetを利用したExcelファイル生成
+- PHPUnitによるAPI・機能テスト
 
 ## 主な機能
-- CRUD + API通信
-  - 後で にて `index`, `store`, `update`, `destroy` を実装
-  - 後で書く
+- レシート管理
+  - Reactのよるカレンダー描画、日付を選択し、レシートを登録
+  - レシート・商品明細の一覧表示、登録、編集、削除 (CRUD)を実装
+  - 購入日、店舗名、カテゴリ、商品名、数量、単価、合計金額の管理
+- dashboard
+  - 指定月の食費＋日用品の月次集計・月内の日別推移をグラフ出力
+  - 上記内容のExcel 出力
 - 認証フロー
   - ユーザー認証（Fortify）
   - API 認証（Sanctum ミドルウェア適用）
-- Reactのよるカレンダー描画
 - フロントエンド骨格（React + TypeScript + Vite + Tailwind）
+- テスト
+  - Featureテストを実装し、レシートのCRUD、アクセス制御、入力バリデーション、Excel出力などを検証
 
 ## 使用技術
 | カテゴリ | 使用技術 |
@@ -76,10 +87,7 @@ npm install tailwindcss @tailwindcss/vite
 ```
 #### 5. .env修正・作成  
 ※ バックエンドはcompose.ymlに設定した内容に修正。
-※ フロントエンドは作成する。
-```
-VITE_API_URL=http://localhost:8000/api
-```
+
 #### 6. マイグレーション
 ```
 php artisan migrate
@@ -92,6 +100,7 @@ composer require laravel-lang/lang:~8.0
 php artisan lang:publish
 cp ./vendor/laravel-lang/lang/json/ja.json ./lang/
 cp -r ./vendor/laravel-lang/lang/src/ja ./lang/
+composer require phpoffice/phpspreadsheet
 ```
 
 #### 8. その他(フロントエンド)
@@ -114,7 +123,7 @@ php artisan config:publish cors
     'allowed_origins' => ['http://localhost:5173'],
     'supports_credentials' => true,
 ```
-## ディレクトリ構成（主要部分）後で直す
+## ディレクトリ構成（主要部分）
 - compose.yaml
 - php
   - `Dockerfile`
@@ -122,51 +131,91 @@ php artisan config:publish cors
   - `default.conf`
 - backend
   - `artisan`
-  - composer.json
-  - package.json
-  - .env.example
+  - `composer.json`
+  - `package.json`
+  - `.env.example`
   - `routes/`
-    - web.php
-    - api.php
+    - `api.php`
+    - `console.php`
+    - `web.php`
   - `app/`
+    - `Actions/`
+      - `Fortify/`
     - `Http/`
       - `Controllers/`
-        - Controller.php
-        - `Api/TodoController.php`
+        - `Controller.php`
+        - `Api/`
+          - `DashboardController.php`
+          - `ReceiptController.php`
+          - `ReceiptExportController.php`
+      - `Requests/`
+        - `StoreReceiptRequest.php`
+        - `UpdateReceiptRequest.php`
     - `Models/`
-      - Todo.php
-      - User.php
+      - `Receipt.php`
+      - `ReceiptItem.php`
+      - `User.php`
     - `Providers/`
-      - AppServiceProvider.php
+      - `AppServiceProvider.php`
+      - `FortifyServiceProvider.php`
+    - `Services/`
+      - `DashboardService.php`
+      - `ReceiptExcelExportService.php`
   - `resources/`
     - `views/`
-      - welcome.blade.php
+      - `welcome.blade.php`
   - `database/`
-    - `migrations/`
 - frontend
-  - package.json
-  - README.md
+  - `package.json`
+  - `README.md`
   - `src/`
-    - `components/`
-     - `Layout/`
-      - AppLayout.tsx
-     - `Todo/`
-      - TodoForm.tsx
-      - TodoItem.tsx
-      - TodoList.tsx
-     - `User/`
-      - UserForm.tsx
-      - UserItem.tsx
-    - `Types/`
-      - Todo.ts
-    - `utils/`
-      - apiFetch.ts
-    - App.tsx
-    - `main.tsx`
+    - `auth/`
+      - `Auth.css`
+      - `components/`
+      - `hooks/`
+        - `useAuth.ts`
+      - `pages/`
+        - `LoginPage.tsx`
+        - `RegisterPage.tsx`
+      - `types/`
+    - `lib/`
+      - `axios.ts`
+    - `pages/`
+      - `calendar/`
+        - `CalendarGrid.tsx`
+        - `CalendarHeader.tsx`
+        - `CalendarPage.tsx`
+        - `hooks/`
+        - `types/`
+        - `utils/`
+      - `dashboard/`
+        - `Dashboard.css`
+        - `DashboardPage.tsx`
+        - `components/`
+        - `hooks/`
+        - `types/`
+        - `utils/`
+      - `receipts/`
+        - `ReceiptCreatePage.tsx`
+        - `ReceiptEditPage.tsx`
+        - `ReceiptsPage.tsx`
+        - `components/`
+          - `ReceiptForm.tsx`
+          - `ReceiptItemRow.tsx`
+          - `ReceiptItemsEditor.tsx`
+          - `ReceiptSummary.tsx`
+        - `hooks/`
+        - `types/`
     - `App.css`
-    - `login.tsx`
-    - `Register.tsx`
+    - `App.tsx`
+    - `index.css`
+    - `main.tsx`
   - `public/`
+  - `index.html`
+  - `vite.config.ts`
+- `data/`
+- `mysql/`
+  - `my.cnf`
 ---
 ## 設計・実装の特徴
 - API を RESTful に定義
@@ -176,59 +225,90 @@ php artisan config:publish cors
 
 ---
 
-## 処理の流れ後で直す
+## 処理の流れ
 ```mermaid
 graph TD
-  Client[Front-end React/Vite] -->|HTTP S| API[API Laravel + Sanctum]
-  API -->|routes/api.php| TodoController[TodoController]
-  API -->|routes/api.php| AdminController[AdminController]
-  TodoController -->|uses| TodoModel["App\Models\Todo"]
-  AdminController -->|uses| UserModel["App\Models\User"]
-  TodoModel --> DB[(Database: MySQL)]
-  UserModel --> DB
-  API -->|auth| Fortify[Fortify / Sanctum]
+    A[React フロントエンド] -->|認証/ログイン| B[Laravel Fortify]
+    A -->|API 呼び出し| C[Laravel API routes]
+    C --> D[ReceiptController]
+    C --> E[DashboardController]
+    C --> F[ReceiptExportController]
+    D --> G[Receipt Model]
+    E --> H[DashboardService]
+    F --> I[ReceiptExcelExportService]
+    G --> J[(MySQL Database)]
+    H --> J
+    I --> J
 ```
-## クラス構成図後で直す
+## クラス構成図
 ```mermaid
 classDiagram
-  class User {
-    +id
-    +name
-    +email
-    +todos()
-  }
-  class Todo {
-    +id
-    +user_id
-    +title
-    +user()
-    +storeTodoList(userId, title)
-  }
-  class TodoController {
-    +index(Request)
-    +store(StoreTodo)
-    +update(UpdateTodo, id)
-    +destroy(id)
-  }
-  class AdminController {
-    +index()
-    +store(StoreUserRequest)
-    +update(UpdateUserRequest, User)
-    +destroy(User)
-  }
-  class FortifyActions {
-    +CreateNewUser
-    +UpdateUserPassword
-    +ResetUserPassword
-    +UpdateUserProfileInformation
-  }
+    class User {
+        +id
+        +name
+        +email
+        +password
+        +receipts()
+    }
 
-  User "1" -- "*" Todo
-  TodoController ..> Todo : uses
-  AdminController ..> User : uses
-  FortifyActions ..> User : manage
+    class Receipt {
+        +id
+        +user_id
+        +purchase_date
+        +category
+        +store_name
+        +total_amount
+        +note
+        +user()
+        +items()
+        +getListByUser(userId)
+        +findByUser(userId, receiptId)
+        +createWithItems(userId, data)
+        +updateWithItems(userId, receiptId, data)
+        +deleteByUser(userId, receiptId)
+    }
+
+    class ReceiptItem {
+        +id
+        +receipt_id
+        +product_name
+        +quantity
+        +unit_price
+        +receipt()
+    }
+
+    class ReceiptController {
+        +index(request)
+        +store(request)
+        +show(request, id)
+        +update(request, id)
+        +destroy(request, id)
+    }
+
+    class DashboardController {
+        +index(request, dashboardService)
+    }
+
+    class DashboardService {
+        +getMonthlySummary(userId, month)
+    }
+
+    class ReceiptExportController {
+        +export(request, service)
+    }
+
+    class ReceiptExcelExportService {
+        +generate(userId, month)
+        +save(spreadsheet, path)
+    }
+
+    User "1" --> "many" Receipt
+    Receipt "1" --> "many" ReceiptItem
+    ReceiptController --> Receipt
+    DashboardController --> DashboardService
+    ReceiptExportController --> ReceiptExcelExportService
 ```
 ## 今後の改善予定
 - OCRを追加検討
-- 自動テストの実装  
-
+- Excel出力レイアウトの改善
+- 実際の利用を通じたUI・操作性の改善

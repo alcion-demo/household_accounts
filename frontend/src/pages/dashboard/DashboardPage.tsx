@@ -4,6 +4,7 @@ import DashboardSummaryCards from './components/DashboardSummaryCards'
 import DashboardTrendChart from './components/DashboardTrendChart'
 import { useDashboard } from './hooks/useDashboard'
 import { formatMonth } from './utils/dashboardUtils'
+import ExcelExportButton from './components/ExcelExportButton';
 import './Dashboard.css'
 
 export default function DashboardPage() {
@@ -30,6 +31,9 @@ export default function DashboardPage() {
         onNext={goToNextMonth}
         onCurrent={goToCurrentMonth}
       />
+      <div className="dashboard-export-section">
+        <ExcelExportButton month={month} />
+      </div>
 
       {isLoading ? (
         <p className="dashboard-status" role="status">
