@@ -28,9 +28,42 @@ export function useAuth() {
   }, [])
 
   useEffect(() => {
-    void fetchUser().catch(() => {
-      // status は fetchUser 内で更新する
-    })
+    let cancelled = false
+
+    const initializeAuth = async () => {
+      const maxRetries = 5
+
+      for (let i = 0; i < maxRetries; i++) {
+        if (cancelled) return
+
+        try {
+          await fetchUser()
+          return
+        } catch (error) {
+          const shouldRetry =
+            axios.isAxiosError(error) &&
+            (!error.response ||
+              error.response.status >= 500 ||
+              error.response.status === 429)
+
+          if (!shouldRetry || i === maxRetries - 1) {
+            return
+          }
+
+          setStatus('loading')
+
+          await new Promise((resolve) =>
+            setTimeout(resolve, 2000),
+          )
+        }
+      }
+    }
+
+    void initializeAuth()
+
+    return () => {
+      cancelled = true
+    }
   }, [fetchUser])
 
   const getCsrfCookie = async () => {

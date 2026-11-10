@@ -46,6 +46,12 @@ services:
       TZ: Asia/Tokyo
     volumes:
       - ./data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
@@ -57,4 +63,5 @@ services:
     ports:
       - "4040:80"
     depends_on:
-      - db
+      db:
+        condition: service_healthy

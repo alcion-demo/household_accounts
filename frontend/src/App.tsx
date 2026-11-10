@@ -119,7 +119,9 @@ function App() {
               <AuthPage
                 login={login}
                 register={register}
-                onAuthSuccess={() => void refreshUser()}
+                onAuthSuccess={async () => {
+                  await refreshUser()
+                }}
               />
             }
           />
@@ -129,7 +131,9 @@ function App() {
               <AuthPage
                 login={login}
                 register={register}
-                onAuthSuccess={() => void refreshUser()}
+                onAuthSuccess={async () => {
+                  await refreshUser()
+                }}
               />
             }
           />
