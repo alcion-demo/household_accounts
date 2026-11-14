@@ -40,12 +40,14 @@ class DashboardService
 
         $foodTotal = $totals['food'];
         $dailyTotal = $totals['daily'];
+        $transportationTotal = $totals['transportation']; // 追加
 
         return [
             'month' => $targetMonth->format('Y-m'),
             'food_total' => $foodTotal,
             'daily_total' => $dailyTotal,
-            'total' => $foodTotal + $dailyTotal,
+            'transportation_total' => $transportationTotal, // 追加
+            'total' => $foodTotal + $dailyTotal + $transportationTotal, // 総合計に含める
             'monthly_trends' => $monthlyTrends,
             'daily_trends' => $dailyTrends,
         ];
@@ -73,6 +75,7 @@ class DashboardService
         return [
             'food' => (int) ($totals['food'] ?? 0),
             'daily' => (int) ($totals['daily'] ?? 0),
+            'transportation' => (int) ($totals['transportation'] ?? 0), // 追加
         ];
     }
 
@@ -116,6 +119,7 @@ class DashboardService
                 'month' => $monthKey,
                 'food_total' => (int) ($totals['food'] ?? 0),
                 'daily_total' => (int) ($totals['daily'] ?? 0),
+                'transportation_total' => (int) ($totals['transportation'] ?? 0), // 追加
             ];
         }
 
@@ -157,6 +161,7 @@ class DashboardService
                 'day' => $day,
                 'food_total' => (int) ($totals['food'] ?? 0),
                 'daily_total' => (int) ($totals['daily'] ?? 0),
+                'transportation_total' => (int) ($totals['transportation'] ?? 0), // 追加
             ];
         }
 

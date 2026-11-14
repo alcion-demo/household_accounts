@@ -66,7 +66,7 @@
 /* 集計カード */
 .dashboard-summary-cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4つ並ぶように変更 */
     gap: 16px;
     margin-bottom: 28px;
 }
@@ -100,6 +100,10 @@
 
 .dashboard-daily-card {
     border-top: 4px solid #0ea5e9;
+}
+
+.dashboard-transportation-card {
+    border-top: 4px solid #10b981; /* 交通費用（緑色）を追加 */
 }
 
 .dashboard-total-card {
@@ -204,7 +208,7 @@
     }
 
     .dashboard-summary-cards {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* スマホでは縦並び1列に調整 */
         gap: 12px;
     }
 
