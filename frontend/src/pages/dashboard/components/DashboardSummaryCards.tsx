@@ -27,6 +27,13 @@ export default function DashboardSummaryCards({
         </p>
       </article>
 
+      <article className="dashboard-summary-card dashboard-transportation-card">
+        <h2 className="dashboard-summary-label">交通費（Suica等）</h2>
+        <p className="dashboard-summary-amount">
+          {formatYen(summary.transportation_total)}
+        </p>
+      </article>
+
       <article className="dashboard-summary-card dashboard-total-card">
         <h2 className="dashboard-summary-label">合計</h2>
         <p className="dashboard-summary-amount">

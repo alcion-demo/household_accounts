@@ -66,10 +66,16 @@ class ReceiptExcelExportService
             ->where('category', 'daily')
             ->sum('total_amount');
 
+        $transportationTotal = (int) $receipts
+            ->where('category', 'transportation')
+            ->sum('total_amount'); // 追加
+
         $sheet->setCellValue('A4', '食費');
         $sheet->setCellValue('B4', $foodTotal);
         $sheet->setCellValue('C4', '日用品費');
         $sheet->setCellValue('D4', $dailyTotal);
+        $sheet->setCellValue('E4', '交通費'); // 追加
+        $sheet->setCellValue('F4', $transportationTotal); // 追加
         $sheet->setCellValue('E4', '総支出');
         $sheet->setCellValue('F4', $foodTotal + $dailyTotal);
 
@@ -104,9 +110,12 @@ class ReceiptExcelExportService
                 $sheet->setCellValue("A{$row}", $receipt->purchase_date->format('Y-m-d'));
                 $sheet->setCellValue(
                     "B{$row}",
-                    $receipt->category === 'food'
-                        ? '食費'
-                        : ($receipt->category === 'daily' ? '日用品費' : $receipt->category)
+                    match ($receipt->category) {
+                        'food' => '食費',
+                        'daily' => '日用品費',
+                        'transportation' => '交通費', // 追加
+                        default => $receipt->category,
+                    }
                 );
                 $sheet->setCellValue("C{$row}", $receipt->store_name ?? '');
                 $sheet->setCellValue("D{$row}", $item->product_name);
@@ -144,15 +153,17 @@ class ReceiptExcelExportService
         }
 
         // 列幅
-        foreach ([
-            'A' => 13,
-            'B' => 14,
-            'C' => 22,
-            'D' => 28,
-            'E' => 10,
-            'F' => 14,
-            'G' => 16,
-        ] as $column => $width) {
+        foreach (
+            [
+                'A' => 13,
+                'B' => 14,
+                'C' => 22,
+                'D' => 28,
+                'E' => 10,
+                'F' => 14,
+                'G' => 16,
+            ] as $column => $width
+        ) {
             $sheet->getColumnDimension($column)->setWidth($width);
         }
 

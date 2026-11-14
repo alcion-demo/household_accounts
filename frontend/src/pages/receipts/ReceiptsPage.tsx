@@ -16,7 +16,7 @@ type Receipt = {
   id: number
   purchase_date: string
   store_name: string | null
-  category: 'food' | 'daily'
+  category: 'food' | 'daily' | 'transportation'
   total_amount: number
   note: string | null
   items: ReceiptItem[]
@@ -34,7 +34,7 @@ export default function ReceiptsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [deletingId, setDeletingId] = useState<number | null>(null)
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily'>('all')
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily' | 'transportation'>('all')
 
 
   useEffect(() => {
@@ -169,6 +169,16 @@ export default function ReceiptsPage() {
             >
               ＋ 日用品・雑費を登録
             </button>
+
+            <button
+              type="button"
+              className="receipts-add-button"
+              onClick={() =>
+                navigate(`/receipts/${date}/new?category=transportation`)
+              }
+            >
+              ＋ 交通費を登録
+            </button>
           </div>
 
           {/* フィルター部分は下に配置 */}
@@ -181,12 +191,13 @@ export default function ReceiptsPage() {
               id="receipt-category-filter"
               value={categoryFilter}
               onChange={(event) =>
-                setCategoryFilter(event.target.value as 'all' | 'food' | 'daily')
+                setCategoryFilter(event.target.value as 'all' | 'food' | 'daily' | 'transportation')
               }
             >
               <option value="all">すべて</option>
               <option value="food">食費のみ</option>
               <option value="daily">日用品・雑費のみ</option>
+              <option value="transportation">交通費のみ</option>
             </select>
           </div>
         </div>
@@ -217,7 +228,9 @@ export default function ReceiptsPage() {
               <div
                 className={`receipt-list-item ${receipt.category === 'daily'
                   ? 'receipt-category-daily'
-                  : 'receipt-category-food'
+                  : receipt.category === 'transportation'
+                    ? 'receipt-category-transportation'
+                    : 'receipt-category-food'
                   }`}
                 key={receipt.id}
               >
@@ -226,6 +239,12 @@ export default function ReceiptsPage() {
                     {receipt.category === 'daily' ? (
                       <Icon
                         icon="lucide-lab:bottle-spray"
+                        width={28}
+                        height={28}
+                      />
+                    ) : receipt.category === 'transportation' ? (
+                      <Icon
+                        icon="lucide:train"
                         width={28}
                         height={28}
                       />

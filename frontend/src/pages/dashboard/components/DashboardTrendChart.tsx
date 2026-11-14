@@ -54,6 +54,17 @@ export default function DashboardTrendChart({
         tension: 0.3,
         spanGaps: false,
       },
+      {
+        label: '交通費',
+        data: trends.map((trend) => trend.transportation_total),
+        borderColor: '#10b981', // 例: グリーン系
+        backgroundColor: '#10b981',
+        borderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 6,
+        tension: 0.3,
+        spanGaps: false,
+      },
     ],
   }
 

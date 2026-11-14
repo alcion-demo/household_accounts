@@ -1,4 +1,4 @@
-export type ReceiptCategory = 'food' | 'daily'
+export type ReceiptCategory = 'food' | 'daily' | 'transportation' // 追加
 
 export type ReceiptItemInput = {
   product_name: string

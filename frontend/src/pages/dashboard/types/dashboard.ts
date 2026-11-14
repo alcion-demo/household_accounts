@@ -3,6 +3,7 @@ export type MonthlySummary = {
   month: string
   food_total: number
   daily_total: number
+  transportation_total: number // 追加
   total: number
 }
 
@@ -10,6 +11,7 @@ export type MonthlySummary = {
 export type MonthlyTrend = {
   month: string
   food_total: number
+  transportation_total: number // 追加
   daily_total: number
 }
 
@@ -18,6 +20,7 @@ export type DailyTrend = {
   day: number
   food_total: number
   daily_total: number
+  transportation_total: number // 追加
 }
 
 // ダッシュボードAPIのレスポンス

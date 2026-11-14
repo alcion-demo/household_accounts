@@ -1326,6 +1326,11 @@
 }
 
 .receipt-category-daily .receipt-category-icon {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.receipt-category-transportation .receipt-category-icon {
     background: #ddf5e8;
     color: #167447;
 }
@@ -1343,6 +1348,11 @@
 }
 
 .receipt-category-daily .receipt-category-label {
+    color: #0369a1;
+}
+
+/* ▼ 交通費用のラベルカラーを追加 */
+.receipt-category-transportation .receipt-category-label {
     color: #167447;
 }
 
@@ -1422,16 +1432,26 @@
     color: #fdba74;
 }
 
-.dark .receipt-category-daily .receipt-category-icon {
-    background: #173b2b;
-    color: #86efac;
-}
-
 .dark .receipt-category-food .receipt-category-label {
     color: #fdba74;
 }
 
+.dark .receipt-category-daily .receipt-category-icon {
+    background: #082f49;
+    color: #38bdf8;
+}
+
 .dark .receipt-category-daily .receipt-category-label {
+    color: #38bdf8;
+}
+
+/* ▼ ダークモード時の交通費用を追加 */
+.dark .receipt-category-transportation .receipt-category-icon {
+    background: #173b2b;
+    color: #86efac;
+}
+
+.dark .receipt-category-transportation .receipt-category-label {
     color: #86efac;
 }
 
