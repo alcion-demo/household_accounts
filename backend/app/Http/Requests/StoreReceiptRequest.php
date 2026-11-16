@@ -28,7 +28,7 @@ class StoreReceiptRequest extends FormRequest
             'category' => [
                 'sometimes',
                 'required',
-                Rule::in(['food', 'daily', 'transportation']),
+                Rule::in(['food', 'daily', 'transportation', 'utility', 'communication']), // 追加
             ],
             'store_name' => ['nullable', 'string', 'max:255'],
             'total_amount' => ['required', 'integer', 'min:0'],

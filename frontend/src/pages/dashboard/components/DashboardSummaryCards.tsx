@@ -34,6 +34,20 @@ export default function DashboardSummaryCards({
         </p>
       </article>
 
+      <article className="dashboard-summary-card dashboard-utility-card">
+        <h2 className="dashboard-summary-label">光熱費</h2>
+        <p className="dashboard-summary-amount">
+          {formatYen(summary.utility_total)}
+        </p>
+      </article>
+
+      <article className="dashboard-summary-card dashboard-communication-card">
+        <h2 className="dashboard-summary-label">通信費</h2>
+        <p className="dashboard-summary-amount">
+          {formatYen(summary.communication_total)}
+        </p>
+      </article>
+
       <article className="dashboard-summary-card dashboard-total-card">
         <h2 className="dashboard-summary-label">合計</h2>
         <p className="dashboard-summary-amount">

@@ -1335,6 +1335,16 @@
     color: #167447;
 }
 
+.receipt-category-utility .receipt-category-icon {
+    background: #debe9a;
+    color: #ffffcc;
+}
+
+.receipt-category-communication .receipt-category-icon {
+    background: #ddf5e8;
+    color: #6366f1;
+}
+
 .receipt-category-label {
     display: inline-block;
     margin-left: 10px;
@@ -1354,6 +1364,14 @@
 /* ▼ 交通費用のラベルカラーを追加 */
 .receipt-category-transportation .receipt-category-label {
     color: #167447;
+}
+
+.receipt-category-utility .receipt-category-label {
+    color: #ffffcc;
+}
+
+.receipt-category-communication .receipt-category-label {
+    color: #6366f1;
 }
 
 .receipt-filter {
@@ -1453,6 +1471,24 @@
 
 .dark .receipt-category-transportation .receipt-category-label {
     color: #86efac;
+}
+
+.dark .receipt-category-utility .receipt-category-icon {
+    background: #3b2f11;
+    color: #ffffcc;
+}
+
+.dark .receipt-category-utility .receipt-category-label {
+    color: #ffffcc;
+}
+
+.dark .receipt-category-communication .receipt-category-icon {
+    background: #1e1b4b;
+    color: #6366f1;
+}
+
+.dark .receipt-category-communication .receipt-category-label {
+    color: #6366f1;
 }
 
 /* スマートフォン */

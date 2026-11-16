@@ -110,6 +110,14 @@
     border-top: 4px solid #8b5cf6;
 }
 
+.dashboard-utility-card {
+    border-top: 4px solid #ffffcc;
+}
+
+.dashboard-communication-card {
+    border-top: 4px solid #6366f1;
+}
+
 /* グラフ */
 .dashboard-chart-section {
     padding: 24px;
