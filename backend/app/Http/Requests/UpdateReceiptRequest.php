@@ -30,7 +30,7 @@ class UpdateReceiptRequest extends FormRequest
             'category' => [
                 'sometimes',
                 'required',
-                Rule::in(['food', 'daily', 'transportation']),
+                Rule::in(['food', 'daily', 'transportation', 'utility', 'communication']), // 追加
             ],
             'total_amount' => ['required', 'integer', 'min:0'],
             'note' => ['nullable', 'string'],

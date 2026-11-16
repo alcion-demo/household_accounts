@@ -16,7 +16,11 @@ export default function ReceiptCreatePage() {
       ? 'daily'
       : searchParams.get('category') === 'transportation'
         ? 'transportation'
-        : 'food'
+        : searchParams.get('category') === 'utility'
+          ? 'utility'
+          : searchParams.get('category') === 'communication'
+            ? 'communication'
+            : 'food'
   const form = useReceiptForm(date ?? '', category)
 
   async function handleSubmit() {

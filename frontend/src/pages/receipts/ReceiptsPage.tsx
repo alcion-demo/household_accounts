@@ -16,7 +16,7 @@ type Receipt = {
   id: number
   purchase_date: string
   store_name: string | null
-  category: 'food' | 'daily' | 'transportation'
+  category: 'food' | 'daily' | 'transportation' | 'utility' | 'communication' // ← 追加
   total_amount: number
   note: string | null
   items: ReceiptItem[]
@@ -34,7 +34,7 @@ export default function ReceiptsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
   const [deletingId, setDeletingId] = useState<number | null>(null)
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily' | 'transportation'>('all')
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'food' | 'daily' | 'transportation' | 'utility' | 'communication'>('all') // ← 型を追加
 
 
   useEffect(() => {
@@ -141,7 +141,7 @@ export default function ReceiptsPage() {
           <button
             type="button"
             className="receipts-back-button"
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/calendar')}
           >
             ← カレンダーに戻る
           </button>
@@ -179,6 +179,22 @@ export default function ReceiptsPage() {
             >
               ＋ 交通費を登録
             </button>
+
+            <button
+              type="button"
+              className="receipts-add-button"
+              onClick={() => navigate(`/receipts/${date}/new?category=utility`)}
+            >
+              ＋ 光熱費を登録
+            </button>
+
+            <button
+              type="button"
+              className="receipts-add-button"
+              onClick={() => navigate(`/receipts/${date}/new?category=communication`)}
+            >
+              ＋ 通信費を登録
+            </button>
           </div>
 
           {/* フィルター部分は下に配置 */}
@@ -191,13 +207,15 @@ export default function ReceiptsPage() {
               id="receipt-category-filter"
               value={categoryFilter}
               onChange={(event) =>
-                setCategoryFilter(event.target.value as 'all' | 'food' | 'daily' | 'transportation')
+                setCategoryFilter(event.target.value as 'all' | 'food' | 'daily' | 'transportation' | 'utility' | 'communication')
               }
             >
               <option value="all">すべて</option>
               <option value="food">食費のみ</option>
               <option value="daily">日用品・雑費のみ</option>
               <option value="transportation">交通費のみ</option>
+              <option value="utility">光熱費のみ</option>         {/* 追加 */}
+              <option value="communication">通信費のみ</option>   {/* 追加 */}
             </select>
           </div>
         </div>
@@ -227,10 +245,14 @@ export default function ReceiptsPage() {
 
               <div
                 className={`receipt-list-item ${receipt.category === 'daily'
-                  ? 'receipt-category-daily'
-                  : receipt.category === 'transportation'
-                    ? 'receipt-category-transportation'
-                    : 'receipt-category-food'
+                    ? 'receipt-category-daily'
+                    : receipt.category === 'transportation'
+                      ? 'receipt-category-transportation'
+                      : receipt.category === 'utility'
+                        ? 'receipt-category-utility'
+                        : receipt.category === 'communication'
+                          ? 'receipt-category-communication'
+                          : 'receipt-category-food'
                   }`}
                 key={receipt.id}
               >
@@ -248,6 +270,16 @@ export default function ReceiptsPage() {
                         width={28}
                         height={28}
                       />
+                    ) : receipt.category === 'utility' ? (
+                      <Icon icon="lucide:flame"
+                        width={28}
+                        height={28}
+                      />
+                    ) : receipt.category === 'communication' ? (
+                      <Icon icon="lucide:wifi"
+                        width={28}
+                        height={28}
+                      />
                     ) : (
                       <Icon
                         icon="lucide-extended:sandwich-duotone"
@@ -261,7 +293,15 @@ export default function ReceiptsPage() {
                     <h2>
                       レシート{index + 1}
                       <span className="receipt-category-label">
-                        {receipt.category === 'daily' ? '日用品・雑費' : '食費'}
+                        {receipt.category === 'daily'
+                          ? '日用品・雑費'
+                          : receipt.category === 'transportation'
+                            ? '交通費'
+                            : receipt.category === 'utility'
+                              ? '光熱費'
+                              : receipt.category === 'communication'
+                                ? '通信費'
+                                : '食費'}
                       </span>
                     </h2>
 

@@ -65,6 +65,28 @@ export default function DashboardTrendChart({
         tension: 0.3,
         spanGaps: false,
       },
+      {
+        label: '光熱費',
+        data: trends.map((trend) => trend.utility_total),
+        borderColor: '#ffffcc', // 例：黄系
+        backgroundColor: '#ffffcc',
+        borderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 6,
+        tension: 0.3,
+        spanGaps: false,
+      },
+      {
+        label: '通信費',
+        data: trends.map((trend) => trend.communication_total),
+        borderColor: '#6366f1', // 例：インディゴ系
+        backgroundColor: '#6366f1',
+        borderWidth: 2,
+        pointRadius: 3,
+        pointHoverRadius: 6,
+        tension: 0.3,
+        spanGaps: false,
+      },
     ],
   }
 

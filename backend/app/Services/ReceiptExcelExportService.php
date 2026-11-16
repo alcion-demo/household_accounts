@@ -70,14 +70,34 @@ class ReceiptExcelExportService
             ->where('category', 'transportation')
             ->sum('total_amount'); // 追加
 
+        $utilityTotal = (int) $receipts
+            ->where('category', 'utility')
+            ->sum('total_amount'); // 追加
+
+        $communicationTotal = (int) $receipts
+            ->where('category', 'communication')
+            ->sum('total_amount'); // 追加
+
+        $grandTotal = $foodTotal + $dailyTotal + $transportationTotal + $utilityTotal + $communicationTotal;
+
+        // セルへの値の配置（キレイに横へ並べる）
         $sheet->setCellValue('A4', '食費');
         $sheet->setCellValue('B4', $foodTotal);
+
         $sheet->setCellValue('C4', '日用品費');
         $sheet->setCellValue('D4', $dailyTotal);
-        $sheet->setCellValue('E4', '交通費'); // 追加
-        $sheet->setCellValue('F4', $transportationTotal); // 追加
-        $sheet->setCellValue('E4', '総支出');
-        $sheet->setCellValue('F4', $foodTotal + $dailyTotal);
+
+        $sheet->setCellValue('E4', '交通費');
+        $sheet->setCellValue('F4', $transportationTotal);
+
+        $sheet->setCellValue('G4', '光熱費');
+        $sheet->setCellValue('H4', $utilityTotal);
+
+        $sheet->setCellValue('I4', '通信費');
+        $sheet->setCellValue('J4', $communicationTotal);
+
+        $sheet->setCellValue('K4', '総支出');
+        $sheet->setCellValue('L4', $grandTotal);
 
         // 明細の見出し
         $headerRow = 6;
@@ -114,6 +134,8 @@ class ReceiptExcelExportService
                         'food' => '食費',
                         'daily' => '日用品費',
                         'transportation' => '交通費', // 追加
+                        'utility' => '光熱費',        // 追加
+                        'communication' => '通信費',  // 追加
                         default => $receipt->category,
                     }
                 );

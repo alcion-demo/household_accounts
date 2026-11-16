@@ -41,12 +41,16 @@ class DashboardService
         $foodTotal = $totals['food'];
         $dailyTotal = $totals['daily'];
         $transportationTotal = $totals['transportation']; // 追加
+        $utilityTotal = $totals['utility']; // 追加
+        $communicationTotal = $totals['communication']; // 追加
 
         return [
             'month' => $targetMonth->format('Y-m'),
             'food_total' => $foodTotal,
             'daily_total' => $dailyTotal,
             'transportation_total' => $transportationTotal, // 追加
+            'utility_total' => $utilityTotal, // 追加
+            'communication_total' => $communicationTotal, // 追加
             'total' => $foodTotal + $dailyTotal + $transportationTotal, // 総合計に含める
             'monthly_trends' => $monthlyTrends,
             'daily_trends' => $dailyTrends,
@@ -76,6 +80,8 @@ class DashboardService
             'food' => (int) ($totals['food'] ?? 0),
             'daily' => (int) ($totals['daily'] ?? 0),
             'transportation' => (int) ($totals['transportation'] ?? 0), // 追加
+            'utility' => (int) ($totals['utility'] ?? 0), // 追加
+            'communication' => (int) ($totals['communication'] ?? 0), // 追加
         ];
     }
 
@@ -120,6 +126,8 @@ class DashboardService
                 'food_total' => (int) ($totals['food'] ?? 0),
                 'daily_total' => (int) ($totals['daily'] ?? 0),
                 'transportation_total' => (int) ($totals['transportation'] ?? 0), // 追加
+                'utility_total' => (int) ($totals['utility'] ?? 0), // 追加
+                'communication_total' => (int) ($totals['communication'] ?? 0), // 追加
             ];
         }
 
@@ -162,6 +170,8 @@ class DashboardService
                 'food_total' => (int) ($totals['food'] ?? 0),
                 'daily_total' => (int) ($totals['daily'] ?? 0),
                 'transportation_total' => (int) ($totals['transportation'] ?? 0), // 追加
+                'utility_total' => (int) ($totals['utility'] ?? 0), // 追加
+                'communication_total' => (int) ($totals['communication'] ?? 0), // 追加
             ];
         }
 
