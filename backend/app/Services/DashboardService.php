@@ -51,7 +51,7 @@ class DashboardService
             'transportation_total' => $transportationTotal, // 追加
             'utility_total' => $utilityTotal, // 追加
             'communication_total' => $communicationTotal, // 追加
-            'total' => $foodTotal + $dailyTotal + $transportationTotal, // 総合計に含める
+            'total' => $foodTotal + $dailyTotal + $transportationTotal + $utilityTotal + $communicationTotal,
             'monthly_trends' => $monthlyTrends,
             'daily_trends' => $dailyTrends,
         ];
