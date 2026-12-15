@@ -42,6 +42,7 @@ export default function CalendarGrid({
           <button
             type="button"
             key={day.dateKey}
+            disabled={!day.isCurrentMonth}
             className={[
               'calendar-day',
               !day.isCurrentMonth ? 'outside-month' : '',
