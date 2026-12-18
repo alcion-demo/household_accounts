@@ -17,6 +17,7 @@ export type MonthlyTrend = {
   utility_total: number        // 追加
   communication_total: number  // 追加
   daily_total: number
+  total: number
 }
 
 // 日別推移の1件分

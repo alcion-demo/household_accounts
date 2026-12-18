@@ -4,7 +4,10 @@ import DashboardSummaryCards from './components/DashboardSummaryCards'
 import DashboardTrendChart from './components/DashboardTrendChart'
 import { useDashboard } from './hooks/useDashboard'
 import { formatMonth } from './utils/dashboardUtils'
+import DashboardSixMonthComparison from './components/DashboardSixMonthComparison'
+import DashboardSixMonthTrendLine from './components/DashboardSixMonthTrendLine'
 import ExcelExportButton from './components/ExcelExportButton';
+
 import './Dashboard.css'
 
 export default function DashboardPage() {
@@ -50,6 +53,16 @@ export default function DashboardPage() {
         <>
           <DashboardSummaryCards summary={data} />
           <DashboardTrendChart trends={data.daily_trends} />
+          <DashboardSixMonthComparison
+            trends={data.monthly_trends}
+          />
+          <DashboardSixMonthComparison
+            trends={data.monthly_trends}
+          />
+
+          <DashboardSixMonthTrendLine
+            trends={data.monthly_trends}
+          />
         </>
       ) : (
         <p className="dashboard-status">

@@ -121,13 +121,24 @@ class DashboardService
                 ->get($monthKey, collect())
                 ->pluck('total', 'category');
 
+            $foodTotal = (int) ($totals['food'] ?? 0);
+            $dailyTotal = (int) ($totals['daily'] ?? 0);
+            $transportationTotal = (int) ($totals['transportation'] ?? 0);
+            $utilityTotal = (int) ($totals['utility'] ?? 0);
+            $communicationTotal = (int) ($totals['communication'] ?? 0);
+
             $trends[] = [
                 'month' => $monthKey,
-                'food_total' => (int) ($totals['food'] ?? 0),
-                'daily_total' => (int) ($totals['daily'] ?? 0),
-                'transportation_total' => (int) ($totals['transportation'] ?? 0), // 追加
-                'utility_total' => (int) ($totals['utility'] ?? 0), // 追加
-                'communication_total' => (int) ($totals['communication'] ?? 0), // 追加
+                'food_total' => $foodTotal,
+                'daily_total' => $dailyTotal,
+                'transportation_total' => $transportationTotal,
+                'utility_total' => $utilityTotal,
+                'communication_total' => $communicationTotal,
+                'total' => $foodTotal
+                    + $dailyTotal
+                    + $transportationTotal
+                    + $utilityTotal
+                    + $communicationTotal,
             ];
         }
 

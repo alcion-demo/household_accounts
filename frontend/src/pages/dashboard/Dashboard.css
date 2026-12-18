@@ -253,3 +253,46 @@
     opacity: 0.6;
     cursor: wait;
 }
+
+/* グラフ同士の間隔 */
+.dashboard-chart-section + .dashboard-chart-section {
+  margin-top: 32px;
+}
+
+
+/* サブグラフの折りたたみボタン */
+.dashboard-collapse-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--dashboard-border, #ddd);
+  border-radius: 8px;
+  background: var(--dashboard-panel, #ffffff);
+  color: var(--dashboard-text, #1f2937);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.dashboard-collapse-button:hover {
+  background: var(--dashboard-hover, #f3f4f6);
+}
+
+.dashboard-collapse-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* サブグラフの余白 */
+.dashboard-six-month-line .dashboard-chart-container {
+  margin-top: 16px;
+}
+
+/* グラフ同士の間隔 */
+.dashboard-chart-section + .dashboard-chart-section {
+  margin-top: 32px;
+}
